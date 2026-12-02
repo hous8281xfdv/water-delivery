@@ -4,16 +4,16 @@
 
 /* ---------- 1. Токены ---------- */
 :root{
-  --c-bg:            #f4fafd;
+  --c-bg:            #eef1f2;
   --c-surface:       #ffffff;
-  --c-surface-2:     #eaf6fc;
-  --c-primary:       #0288d1;
-  --c-primary-dark:  #01579b;
-  --c-primary-light: #e1f5fe;
-  --c-accent:        #00bcd4;
-  --c-text:          #0a2e45;
-  --c-text-muted:    #5a7a8a;
-  --c-border:        #d9ecf6;
+  --c-surface-2:     #e8edef;
+  --c-primary:       #3f6b80;
+  --c-primary-dark:  #2b4d5e;
+  --c-primary-light: #dde6e8;
+  --c-accent:        #5f8fa3;
+  --c-text:          #22343d;
+  --c-text-muted:    #647780;
+  --c-border:        #d7dee0;
   --c-success:       #10b981;
   --c-danger:        #ef4444;
 
@@ -22,9 +22,9 @@
   --r-lg: 24px;
   --r-xl: 32px;
 
-  --sh-sm: 0 2px 8px rgba(2,136,209,.06);
-  --sh-md: 0 8px 24px rgba(2,136,209,.08);
-  --sh-lg: 0 20px 48px rgba(2,136,209,.14);
+  --sh-sm: 0 2px 8px rgba(30,45,55,.06);
+  --sh-md: 0 8px 24px rgba(30,45,55,.08);
+  --sh-lg: 0 20px 48px rgba(30,45,55,.14);
 
   --container: 1200px;
   --header-h: 76px;
@@ -83,8 +83,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
              transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease);
 }
 .btn__ico{ display:inline-flex; align-items:center; }
-.btn--primary{ background:var(--c-primary); color:#fff; box-shadow:0 8px 20px rgba(2,136,209,.3); }
-.btn--primary:hover{ background:var(--c-primary-dark); transform:translateY(-1px); box-shadow:0 12px 24px rgba(2,136,209,.38); }
+.btn--primary{ background:var(--c-primary); color:#fff; box-shadow:0 8px 20px rgba(63,107,128,.25); }
+.btn--primary:hover{ background:var(--c-primary-dark); transform:translateY(-1px); box-shadow:0 12px 24px rgba(63,107,128,.32); }
 .btn--ghost{ background:#fff; color:var(--c-primary-dark); border:1.5px solid var(--c-border); }
 .btn--ghost:hover{ border-color:var(--c-primary); color:var(--c-primary); }
 .btn--sm{ padding:9px 18px; font-size:14px; height: 40px; }
@@ -137,7 +137,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   font-weight:700;
   font-size:14px;
   white-space:nowrap;
-  box-shadow:0 6px 18px rgba(2,136,209,.28);
+  box-shadow:0 6px 18px rgba(63,107,128,.25);
   transition:background .2s var(--ease), transform .2s var(--ease);
 }
 .header__phone:hover{ background:var(--c-primary-dark); transform:translateY(-1px); }
@@ -484,7 +484,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
 .geo-banner__overlay {
   position: absolute;
   top: 0; left: 0; width: 100%; height: 100%;
-  background: linear-gradient(90deg, rgba(1,87,155,0.85) 0%, rgba(1,87,155,0.3) 100%);
+  background: linear-gradient(90deg, rgba(43,77,94,0.85) 0%, rgba(43,77,94,0.25) 100%);
   z-index: 2;
 }
 .geo-banner__content {
@@ -512,10 +512,10 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   gap:32px;
   padding:56px;
   border-radius:var(--r-xl);
-  background: linear-gradient(135deg, rgba(2,136,209,0.9), rgba(1,87,155,0.95)), 
+  background: linear-gradient(135deg, rgba(63,107,128,0.9), rgba(43,77,94,0.95)), 
               url('../images/voda.png') center / cover no-repeat;
   color:#fff;
-  box-shadow:0 24px 60px rgba(2,136,209,.3);
+  box-shadow:0 24px 60px rgba(63,107,128,.25);
   flex-wrap:wrap;
 }
 .cta-card__content h2{ font-size:clamp(24px, 3vw, 32px); margin-bottom:10px; color:#fff; letter-spacing:-.8px; }
@@ -529,7 +529,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
 /* ---------- 12. Page head / breadcrumbs ---------- */
 .page-head{
   padding:44px 0 28px;
-  background:linear-gradient(155deg, #e1f5fe, #f3fbff);
+  background:linear-gradient(155deg, #e4e9ea, #f3f5f5);
   border-bottom:1px solid var(--c-border);
 }
 .page-head--compact{ padding:32px 0 20px; }
@@ -619,7 +619,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   overflow:hidden;
   transition:transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease);
 }
-.product-card:hover{ transform:translateY(-4px); border-color:#b3e5fc; box-shadow:var(--sh-lg); }
+.product-card:hover{ transform:translateY(-4px); border-color:#cdd9db; box-shadow:var(--sh-lg); }
 
 .product-card__media{
   height: 220px; /* Фиксированная высота */
@@ -798,7 +798,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   align-items:flex-start;
   gap:10px;
 }
-.contact-card--accent{ background:linear-gradient(160deg, #e1f5fe, #ffffff); border-color:#b3e5fc; }
+.contact-card--accent{ background:linear-gradient(160deg, #e4e9ea, #ffffff); border-color:#cdd9db; }
 .contact-card__icon{
   width:48px; height:48px;
   display:flex; align-items:center; justify-content:center;
@@ -1009,7 +1009,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
 .field__input:focus{
   outline:none;
   border-color:var(--c-primary);
-  box-shadow:0 0 0 4px rgba(2,136,209,.12);
+  box-shadow:0 0 0 4px rgba(63,107,128,.12);
 }
 .field__error{
   display:none;
@@ -1102,8 +1102,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
 .footer{
   margin-top:60px;
   padding:48px 0 26px;
-  background:linear-gradient(160deg, #01579b 0%, #013a6b 100%);
-  color:#dff1fb;
+  background:linear-gradient(160deg, #2b4d5e 0%, #1c333e 100%);
+  color:#dbe4e7;
 }
 .footer__grid{
   display:grid;
@@ -1162,7 +1162,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   color:#fff;
   font-size:14px;
   font-weight:700;
-  box-shadow:0 12px 30px rgba(1,87,155,.35);
+  box-shadow:0 12px 30px rgba(43,77,94,.3);
   opacity:0;
   pointer-events:none;
   transition:opacity .25s var(--ease), transform .25s var(--ease);
@@ -1184,7 +1184,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   color:#fff;
   font-weight:800;
   font-size:17px;
-  box-shadow:0 10px 28px rgba(2,136,209,.45);
+  box-shadow:0 10px 28px rgba(63,107,128,.35);
 }
 
 /* ---------- 22. Адаптив ---------- */
@@ -1232,7 +1232,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   
   .geo-banner { min-height: 250px; }
   .geo-banner__content { padding: 24px; text-align: center; margin: 0 auto; }
-  .geo-banner__overlay { background: rgba(1,87,155,0.7); }
+  .geo-banner__overlay { background: rgba(43,77,94,0.65); }
 }
 
 @media (max-width: 720px){
