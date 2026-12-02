@@ -1287,3 +1287,36 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   .call-fab{ display:flex; }
   .cta-card { padding: 32px 24px; }
 }
+
+/* === FON BACKGROUND START (удалить этот блок, если не понравится) === */
+
+body{
+  background-image: url('../images/fon.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* фон остаётся на месте при скролле */
+}
+
+/* .section--alt раньше был сплошной белый — делаем полупрозрачным,
+   чтобы фото просвечивало и на "чётных" секциях тоже */
+.section--alt{
+  background: rgba(255,255,255,.88);
+}
+
+/* на самом фоне (вне секций) добавляем лёгкую белую вуаль для читаемости текста */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(255,255,255,.55);
+  z-index:-1;
+  pointer-events:none;
+}
+
+/* на мобильных fixed-фон иногда дёргается при скролле — отключаем там */
+@media (max-width: 760px){
+  body{ background-attachment: scroll; }
+}
+
+/* === FON BACKGROUND END === */
