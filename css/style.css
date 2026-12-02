@@ -1289,6 +1289,45 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   .cta-card { padding: 32px 24px; }
 }
 
+/* === COPY PROTECTION START (удалить блок, если захочется вернуть выделение) === */
+
+body{
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* в полях ввода выделение/копирование оставляем — иначе человек не впишет имя/адрес */
+input, textarea, select, .field__input{
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+img{
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  user-drag: none;
+  -webkit-touch-callout: none; /* iOS: отключает меню "Сохранить фото" при долгом тапе */
+  pointer-events: none; /* полностью убирает реакцию на тап/клик по картинке */
+}
+
+/* === COPY PROTECTION END === */
+
+/* === BRAND MOBILE FIX (чтобы крупный логотип не вылезал на узких экранах) === */
+@media (max-width: 480px){
+  .brand__icon svg{ width:30px; height:30px; }
+  .brand__text b{ font-size:19px; }
+  .brand__text small{ font-size:11px; }
+  .brand{ gap:8px; }
+}
+
+/* === MOBILE POLISH === */
+html, body{ overflow-x:hidden; max-width:100%; }
+
 /* === FON BACKGROUND START (удалить этот блок, если не понравится) === */
 
 body{
