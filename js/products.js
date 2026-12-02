@@ -1,5 +1,6 @@
 /* ============================================================
-   Данные товаров. Единственное место, где меняются цены и состав.
+   Данные товаров. 
+   (Фотографии отключены, используются заглушки)
    ============================================================ */
 
 // Стильная заглушка для товаров без фото
@@ -15,26 +16,26 @@ const PRODUCT_PLACEHOLDER = 'data:image/svg+xml;charset=utf-8,' + encodeURICompo
 
 const PRODUCTS = [
   // ВОДА 1.5Л
-  { id: 'goryachiy-2008-gas', category: 'water', name: 'Горячий ключ 2008', desc: '1,5 л · газированная', price: 35, is19l: false, image: 'images/2008goryachi.png' },
-  { id: 'goryachiy-2008-negas', category: 'water', name: 'Горячий ключ 2008', desc: '1,5 л · негазированная', price: 35, is19l: false, image: 'images/15goryachi.png' },
+  { id: 'goryachiy-2008-gas', category: 'water', name: 'Горячий ключ 2008', desc: '1,5 л · газированная', price: 35, is19l: false },
+  { id: 'goryachiy-2008-negas', category: 'water', name: 'Горячий ключ 2008', desc: '1,5 л · негазированная', price: 35, is19l: false },
   
-  // ВОДА ЛОТОС (без фото)
-  { id: 'lotos-5', category: 'water', name: 'Лотос', desc: '5 л', price: 55, is19l: false, image: PRODUCT_PLACEHOLDER },
-  { id: 'lotos-19', category: 'water', name: 'Лотос', desc: '19 л', price: 100, is19l: true, image: PRODUCT_PLACEHOLDER },
+  // ВОДА ЛОТОС
+  { id: 'lotos-5', category: 'water', name: 'Лотос', desc: '5 л', price: 55, is19l: false },
+  { id: 'lotos-19', category: 'water', name: 'Лотос', desc: '19 л', price: 100, is19l: true },
   
-  // ВОДА 19Л (с фото)
-  { id: 'dombay-19', category: 'water', name: 'Домбай минерал', desc: '19 л', price: 245, is19l: true, image: 'images/dombay.png', featured: true, badge: 'Хит' },
-  { id: 'chernogolovka-19', category: 'water', name: 'Черноголовка', desc: '19 л', price: 250, is19l: true, image: 'images/chernogolovka.png', featured: true },
-  { id: 'arhyz-19', category: 'water', name: 'Архыз', desc: '19 л', price: 295, is19l: true, image: 'images/arhiz.png', featured: true, badge: 'Любимая' },
-  { id: 'pilgrim-19', category: 'water', name: 'Пилигрим', desc: '19 л', price: 330, is19l: true, image: 'images/piligrim.png', featured: true },
-  { id: 'yarastu-19', category: 'water', name: 'Я Расту', desc: '19 л', price: 215, is19l: true, image: 'images/yarasty.png' },
-  { id: 'elbrusinka-19', category: 'water', name: 'Эльбрусинка', desc: '19 л', price: 270, is19l: true, image: 'images/albrucinka.png', featured: true },
-  { id: 'prirod-19', category: 'water', name: 'Природный источник', desc: '19 л', price: 130, is19l: true, image: 'images/prirodny.png' },
-  { id: 'kristalnaya-19', category: 'water', name: 'Кристальная', desc: '19 л', price: 170, is19l: true, image: 'images/kristalnya.png' },
-  { id: 'erivan-19', category: 'water', name: 'Эривань', desc: '19 л', price: 180, is19l: true, image: 'images/yrivan.png' },
-  { id: 'gornaya-vershina-19', category: 'water', name: 'Горная вершина', desc: '19 л', price: 180, is19l: true, image: 'images/vershina.png', featured: true },
-  { id: 'prezidium-19', category: 'water', name: 'Президиум', desc: '19 л', price: 180, is19l: true, image: 'images/prezedium.png' },
-  { id: 'gorny-klyuch-19', category: 'water', name: 'Горный ключ', desc: '19 л', price: 170, is19l: true, image: 'images/gorniy.png' },
+  // ВОДА 19Л
+  { id: 'dombay-19', category: 'water', name: 'Домбай минерал', desc: '19 л', price: 245, is19l: true, featured: true, badge: 'Хит' },
+  { id: 'chernogolovka-19', category: 'water', name: 'Черноголовка', desc: '19 л', price: 250, is19l: true, featured: true },
+  { id: 'arhyz-19', category: 'water', name: 'Архыз', desc: '19 л', price: 295, is19l: true, featured: true, badge: 'Любимая' },
+  { id: 'pilgrim-19', category: 'water', name: 'Пилигрим', desc: '19 л', price: 330, is19l: true, featured: true },
+  { id: 'yarastu-19', category: 'water', name: 'Я Расту', desc: '19 л', price: 215, is19l: true },
+  { id: 'elbrusinka-19', category: 'water', name: 'Эльбрусинка', desc: '19 л', price: 270, is19l: true, featured: true },
+  { id: 'prirod-19', category: 'water', name: 'Природный источник', desc: '19 л', price: 130, is19l: true },
+  { id: 'kristalnaya-19', category: 'water', name: 'Кристальная', desc: '19 л', price: 170, is19l: true },
+  { id: 'erivan-19', category: 'water', name: 'Эривань', desc: '19 л', price: 180, is19l: true },
+  { id: 'gornaya-vershina-19', category: 'water', name: 'Горная вершина', desc: '19 л', price: 180, is19l: true, featured: true },
+  { id: 'prezidium-19', category: 'water', name: 'Президиум', desc: '19 л', price: 180, is19l: true },
+  { id: 'gorny-klyuch-19', category: 'water', name: 'Горный ключ', desc: '19 л', price: 170, is19l: true },
 
   // ОБОРУДОВАНИЕ
   { id: 'tara-19', category: 'accessories', name: 'Пустая тара', desc: '19 л', price: 350, is19l: false },
@@ -47,6 +48,7 @@ function findProduct(id) {
   return PRODUCTS.find(p => p.id === id) || null;
 }
 
+// Если у товара нет поля image, вернется PRODUCT_PLACEHOLDER
 function getProductImage(product) {
   return product.image || PRODUCT_PLACEHOLDER;
 }
