@@ -2,7 +2,7 @@
    ДОСТАВКА ВОДЫ — общие стили
    ============================================================ */
 
-/* ---------- Токены ---------- */
+/* ---------- 1. Токены ---------- */
 :root{
   --c-bg:            #f4fafd;
   --c-surface:       #ffffff;
@@ -31,7 +31,7 @@
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
 
-/* ---------- Сброс ---------- */
+/* ---------- 2. Сброс ---------- */
 *,*::before,*::after{ box-sizing:border-box; }
 html{ scroll-behavior:smooth; }
 body{
@@ -67,7 +67,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   padding:0 24px;
 }
 
-/* ---------- Кнопки ---------- */
+/* ---------- 3. Кнопки ---------- */
 .btn{
   display:inline-flex;
   align-items:center;
@@ -87,12 +87,12 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
 .btn--primary:hover{ background:var(--c-primary-dark); transform:translateY(-1px); box-shadow:0 12px 24px rgba(2,136,209,.38); }
 .btn--ghost{ background:#fff; color:var(--c-primary-dark); border:1.5px solid var(--c-border); }
 .btn--ghost:hover{ border-color:var(--c-primary); color:var(--c-primary); }
-.btn--sm{ padding:9px 18px; font-size:14px; }
+.btn--sm{ padding:9px 18px; font-size:14px; height: 40px; }
 .btn--lg{ padding:15px 30px; font-size:16px; }
 .btn--block{ display:flex; width:100%; }
 .btn:disabled{ opacity:.5; pointer-events:none; }
 
-/* ---------- Header ---------- */
+/* ---------- 4. Header ---------- */
 .header{
   position:sticky;
   top:0;
@@ -190,11 +190,10 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
 .burger.is-open span:nth-child(2){ opacity:0; }
 .burger.is-open span:nth-child(3){ transform:translateY(-6px) rotate(-45deg); }
 
-/* ---------- Hero с фоновым фото ---------- */
+/* ---------- 5. Hero с фоновым фото ---------- */
 .hero{
   position:relative;
   padding:100px 0 120px;
-  /* Градиент слева направо, чтобы текст читался, а справа было видно фото */
   background: linear-gradient(90deg, rgba(244,250,253,1) 0%, rgba(244,250,253,0.9) 45%, rgba(244,250,253,0) 100%), 
               url('../images/hero.png') center right / cover no-repeat;
   overflow:hidden;
@@ -255,7 +254,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
 .hero__stats b{ font-size:26px; color:var(--c-primary-dark); letter-spacing:-.8px; }
 .hero__stats span{ font-size:13px; color:var(--c-text-muted); font-weight:600; }
 
-/* ---------- Секции ---------- */
+/* ---------- 6. Секции ---------- */
 .section{ padding:64px 0; }
 .section--alt{ background:#fff; }
 .section--tight{ padding:40px 0; }
@@ -292,7 +291,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
 }
 .link-arrow:hover{ gap:14px; }
 
-/* ---------- Features (Блок с katchestvo.png) ---------- */
+/* ---------- 7. Features (Блок с katchestvo.png) ---------- */
 .features-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -354,7 +353,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
 .feature-highlight__content h3 { font-size: 20px; margin-bottom: 8px; }
 .feature-highlight__content p { color: var(--c-text-muted); font-size: 15px; }
 
-/* ---------- Steps (Блок с doverie.png) ---------- */
+/* ---------- 8. Steps (Блок с doverie.png) ---------- */
 .steps-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -394,7 +393,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   object-fit: cover;
 }
 
-/* ---------- Split Cards (Блоки с biznes.png и ilystraxia.png) ---------- */
+/* ---------- 9. Split Cards (Блоки с biznes.png и ilystraxia.png) ---------- */
 .split-card {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -467,7 +466,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   color: var(--c-text);
 }
 
-/* ---------- Geography Banner (Блок с yzhni.png) ---------- */
+/* ---------- 10. Geography Banner (Блок с yzhni.png) ---------- */
 .geo-banner {
   position: relative;
   border-radius: var(--r-xl);
@@ -505,7 +504,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   opacity: .9;
 }
 
-/* ---------- CTA (Блок с voda.png) ---------- */
+/* ---------- 11. CTA (Блок с voda.png) ---------- */
 .cta-card{
   display:flex;
   align-items:center;
@@ -513,7 +512,6 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   gap:32px;
   padding:56px;
   border-radius:var(--r-xl);
-  /* Фоновое изображение с глубоким синим оверлеем */
   background: linear-gradient(135deg, rgba(2,136,209,0.9), rgba(1,87,155,0.95)), 
               url('../images/voda.png') center / cover no-repeat;
   color:#fff;
@@ -528,7 +526,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
 .cta-card .btn--ghost{ background:transparent; color:#fff; border-color:rgba(255,255,255,.4); }
 .cta-card .btn--ghost:hover{ background:rgba(255,255,255,.12); border-color:#fff; color:#fff; }
 
-/* ---------- Page head / breadcrumbs ---------- */
+/* ---------- 12. Page head / breadcrumbs ---------- */
 .page-head{
   padding:44px 0 28px;
   background:linear-gradient(155deg, #e1f5fe, #f3fbff);
@@ -557,7 +555,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   font-size:16px;
 }
 
-/* ---------- Catalog bar ---------- */
+/* ---------- 13. Catalog bar ---------- */
 .catalog-bar{
   display:flex;
   align-items:center;
@@ -604,7 +602,127 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   border-radius:var(--r-lg);
 }
 
-/* ---------- Info cards ---------- */
+/* ---------- 14. Product Cards (ОБНОВЛЕНО) ---------- */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+  gap:20px;
+}
+
+.product-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  background:#fff;
+  border:1px solid var(--c-border);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  transition:transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease);
+}
+.product-card:hover{ transform:translateY(-4px); border-color:#b3e5fc; box-shadow:var(--sh-lg); }
+
+.product-card__media{
+  height: 220px; /* Фиксированная высота */
+  background: #fff; /* Белый фон */
+  padding: 12px; /* Отступы внутри */
+  display:flex; 
+  align-items:center; 
+  justify-content:center;
+  border-bottom: 1px solid var(--c-border);
+}
+.product-card__media img{
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Не обрезает картинку */
+  transition:transform .35s var(--ease);
+}
+.product-card:hover .product-card__media img{ transform:scale(1.05); }
+
+.product-card__body{ padding:18px 20px 8px; flex:1; }
+.product-card__cat{
+  font-size:12px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.7px;
+  color:var(--c-primary); margin-bottom:6px;
+}
+.product-card__name{ font-size:17px; margin-bottom:4px; letter-spacing:-.2px; }
+.product-card__desc{ font-size:14px; color:var(--c-text-muted); }
+
+.product-card__foot{
+  display:flex;
+  flex-direction: column;
+  gap: 12px;
+  padding:14px 20px 20px;
+  border-top: 1px dashed var(--c-border);
+}
+
+.product-card__price{
+  font-size:24px; font-weight:800;
+  color:var(--c-primary-dark);
+  letter-spacing:-.6px;
+  white-space:nowrap;
+}
+.product-card__price small{ font-size:15px; font-weight:600; color:var(--c-text-muted); margin-left:2px; }
+
+.product-card__controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+}
+.product-card__controls .btn {
+  flex: 1; /* Кнопка занимает оставшееся место */
+}
+
+.product-badge{
+  position:absolute;
+  top:14px; left:14px;
+  padding:5px 10px;
+  border-radius:999px;
+  background:var(--c-accent);
+  color:#fff;
+  font-size:11px; font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  z-index:2;
+}
+
+/* Стили для счетчика (общие и в карточке) */
+.qty{
+  display:inline-flex;
+  align-items:center;
+  border:1px solid var(--c-border);
+  border-radius:999px;
+  overflow:hidden;
+  background:#fff;
+}
+.qty button{
+  width:36px; height:38px;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--c-primary-dark);
+  font-size: 16px;
+  font-weight: 700;
+  transition:background .15s var(--ease);
+}
+.qty button:hover{ background:var(--c-primary-light); }
+.qty input{
+  width:44px;
+  height:38px;
+  border:none;
+  text-align:center;
+  font-weight:700;
+  font-size:15px;
+  background:transparent;
+  color:var(--c-text);
+}
+
+.qty--card {
+  flex: 0 0 auto;
+  height: 40px; /* Подгоняем под btn--sm */
+}
+.qty--card input { width: 32px; height: 100%; }
+.qty--card button { width: 32px; height: 100%; }
+
+/* ---------- 15. Info cards ---------- */
 .info-grid{
   display:grid;
   grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
@@ -629,7 +747,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
 .info-card p{ color:var(--c-text-muted); font-size:15px; }
 .info-card b{ color:var(--c-primary-dark); }
 
-/* ---------- FAQ ---------- */
+/* ---------- 16. FAQ ---------- */
 .faq{ display:flex; flex-direction:column; gap:12px; max-width:840px; }
 .faq__item{
   background:#fff;
@@ -663,7 +781,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
 .faq__item summary:hover{ background:var(--c-primary-light); }
 .faq__item p{ padding:0 24px 22px; color:var(--c-text-muted); font-size:15px; }
 
-/* ---------- Contacts ---------- */
+/* ---------- 17. Contacts ---------- */
 .contacts-grid{
   display:grid;
   grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
@@ -716,73 +834,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
 .requisites__grid b{ font-size:16px; color:var(--c-primary-dark); }
 .requisites__note{ margin-top:24px; font-size:14px; color:var(--c-text-muted); font-style:italic; }
 
-/* ---------- Карточки товаров ---------- */
-.product-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
-  gap:20px;
-}
-.product-card{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  background:#fff;
-  border:1px solid var(--c-border);
-  border-radius:var(--r-lg);
-  overflow:hidden;
-  transition:transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease);
-}
-.product-card:hover{ transform:translateY(-4px); border-color:#b3e5fc; box-shadow:var(--sh-lg); }
-.product-card__media{
-  aspect-ratio:1/1;
-  background:linear-gradient(180deg, #f8fdff, #eaf6fc);
-  display:flex; align-items:center; justify-content:center;
-  padding:18px;
-}
-.product-card__media img{
-  max-height:100%;
-  width:auto;
-  object-fit:contain;
-  transition:transform .35s var(--ease);
-}
-.product-card:hover .product-card__media img{ transform:scale(1.06); }
-.product-card__body{ padding:18px 20px 8px; flex:1; }
-.product-card__cat{
-  font-size:12px; font-weight:700;
-  text-transform:uppercase; letter-spacing:.7px;
-  color:var(--c-primary); margin-bottom:6px;
-}
-.product-card__name{ font-size:17px; margin-bottom:4px; letter-spacing:-.2px; }
-.product-card__desc{ font-size:14px; color:var(--c-text-muted); }
-.product-card__foot{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:14px 20px 20px;
-  gap:12px;
-}
-.product-card__price{
-  font-size:22px; font-weight:800;
-  color:var(--c-primary-dark);
-  letter-spacing:-.6px;
-  white-space:nowrap;
-}
-.product-card__price small{ font-size:13px; font-weight:600; color:var(--c-text-muted); margin-left:2px; }
-
-.product-badge{
-  position:absolute;
-  top:14px; left:14px;
-  padding:5px 10px;
-  border-radius:999px;
-  background:var(--c-accent);
-  color:#fff;
-  font-size:11px; font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:.5px;
-  z-index:2;
-}
-
-/* ---------- Cart ---------- */
+/* ---------- 18. Cart ---------- */
 .cart-layout{
   display:grid;
   grid-template-columns:1fr 360px;
@@ -834,32 +886,6 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   transition:background .2s var(--ease), color .2s var(--ease);
 }
 .cart-item__remove:hover{ background:#fee2e2; color:var(--c-danger); }
-
-.qty{
-  display:inline-flex;
-  align-items:center;
-  border:1px solid var(--c-border);
-  border-radius:999px;
-  overflow:hidden;
-  background:#fff;
-}
-.qty button{
-  width:36px; height:38px;
-  display:flex; align-items:center; justify-content:center;
-  color:var(--c-primary-dark);
-  transition:background .15s var(--ease);
-}
-.qty button:hover{ background:var(--c-primary-light); }
-.qty input{
-  width:44px;
-  height:38px;
-  border:none;
-  text-align:center;
-  font-weight:700;
-  font-size:15px;
-  background:transparent;
-  color:var(--c-text);
-}
 
 .cart-summary{
   background:#fff;
@@ -930,7 +956,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
 .cart-empty h2{ font-size:22px; margin-bottom:8px; }
 .cart-empty p{ color:var(--c-text-muted); margin-bottom:22px; max-width:400px; margin-left:auto; margin-right:auto; }
 
-/* ---------- Checkout ---------- */
+/* ---------- 19. Checkout ---------- */
 .checkout{
   display:grid;
   grid-template-columns:1fr 380px;
@@ -1072,7 +1098,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
 }
 .checkout-success__back:hover{ text-decoration:underline; }
 
-/* ---------- Footer ---------- */
+/* ---------- 20. Footer ---------- */
 .footer{
   margin-top:60px;
   padding:48px 0 26px;
@@ -1124,7 +1150,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   opacity:.75;
 }
 
-/* ---------- Toast / FAB ---------- */
+/* ---------- 21. Toast / FAB ---------- */
 .toast{
   position:fixed;
   left:50%;
@@ -1161,7 +1187,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   box-shadow:0 10px 28px rgba(2,136,209,.45);
 }
 
-/* ---------- Адаптив ---------- */
+/* ---------- 22. Адаптив ---------- */
 @media (max-width: 1024px){
   .checkout{ grid-template-columns:1fr; }
   .cart-layout{ grid-template-columns:1fr; }
@@ -1216,8 +1242,21 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   .section--tight{ padding:28px 0; }
   .page-head{ padding:32px 0 22px; }
 
-  .product-card__name{ font-size:16px; }
+  /* Карточки товаров на мобилках (1-2 в ряд) */
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .product-card__media { height: 160px; padding: 8px; }
+  .product-card__body { padding: 12px 14px 6px; }
+  .product-card__name{ font-size:15px; }
   .product-card__price{ font-size:20px; }
+  .product-card__foot { padding: 10px 14px 14px; gap: 8px; }
+  
+  .product-card__controls { flex-direction: column; gap: 8px; }
+  .product-card__controls .btn { width: 100%; }
+  .qty--card { width: 100%; justify-content: space-between; }
+  .qty--card input { flex: 1; }
 
   .cart-item{
     grid-template-columns:72px 1fr;
