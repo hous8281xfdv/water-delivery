@@ -4,16 +4,16 @@
 
 /* ---------- 1. Токены ---------- */
 :root{
-  --c-bg:            #eef1f2;
+  --c-bg:            #eef6fb;
   --c-surface:       #ffffff;
-  --c-surface-2:     #e8edef;
-  --c-primary:       #3f6b80;
-  --c-primary-dark:  #2b4d5e;
-  --c-primary-light: #dde6e8;
-  --c-accent:        #5f8fa3;
-  --c-text:          #22343d;
-  --c-text-muted:    #647780;
-  --c-border:        #d7dee0;
+  --c-surface-2:     #e3f1fa;
+  --c-primary:       #1b84c7;
+  --c-primary-dark:  #0f5f94;
+  --c-primary-light: #d6ecf9;
+  --c-accent:        #4aa9e0;
+  --c-text:          #16303f;
+  --c-text-muted:    #5a7c93;
+  --c-border:        #cde3f0;
   --c-success:       #10b981;
   --c-danger:        #ef4444;
 
@@ -22,9 +22,9 @@
   --r-lg: 24px;
   --r-xl: 32px;
 
-  --sh-sm: 0 2px 8px rgba(30,45,55,.06);
-  --sh-md: 0 8px 24px rgba(30,45,55,.08);
-  --sh-lg: 0 20px 48px rgba(30,45,55,.14);
+  --sh-sm: 0 2px 8px rgba(16,65,100,.07);
+  --sh-md: 0 8px 24px rgba(16,65,100,.1);
+  --sh-lg: 0 20px 48px rgba(16,65,100,.16);
 
   --container: 1200px;
   --header-h: 76px;
@@ -83,8 +83,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
              transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease);
 }
 .btn__ico{ display:inline-flex; align-items:center; }
-.btn--primary{ background:var(--c-primary); color:#fff; box-shadow:0 8px 20px rgba(63,107,128,.25); }
-.btn--primary:hover{ background:var(--c-primary-dark); transform:translateY(-1px); box-shadow:0 12px 24px rgba(63,107,128,.32); }
+.btn--primary{ background:var(--c-primary); color:#fff; box-shadow:0 8px 20px rgba(27,132,199,.25); }
+.btn--primary:hover{ background:var(--c-primary-dark); transform:translateY(-1px); box-shadow:0 12px 24px rgba(27,132,199,.32); }
 .btn--ghost{ background:#fff; color:var(--c-primary-dark); border:1.5px solid var(--c-border); }
 .btn--ghost:hover{ border-color:var(--c-primary); color:var(--c-primary); }
 .btn--sm{ padding:9px 18px; font-size:14px; height: 40px; }
@@ -108,12 +108,12 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   min-height:var(--header-h);
 }
 
-.brand{ display:flex; align-items:center; gap:14px; color:var(--c-primary-dark); }
+.brand{ display:flex; align-items:center; gap:18px; color:var(--c-primary-dark); }
 .brand__icon{ color:var(--c-primary); display:flex; }
 .brand__icon svg{ width:40px; height:40px; }
 .brand__text{ display:flex; flex-direction:column; line-height:1.1; }
 .brand__text b{ font-size:28px; letter-spacing:-.6px; }
-.brand__text small{ font-size:14px; color:var(--c-text-muted); font-weight:600; letter-spacing:.2px; }
+.brand__text small{ display:block; margin-top:4px; font-size:14px; color:var(--c-text-muted); font-weight:600; letter-spacing:.2px; }
 
 .nav{ display:flex; gap:6px; margin-left:auto; font-size:15px; font-weight:600; }
 .nav a{
@@ -138,7 +138,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   font-weight:700;
   font-size:14px;
   white-space:nowrap;
-  box-shadow:0 6px 18px rgba(63,107,128,.25);
+  box-shadow:0 6px 18px rgba(27,132,199,.25);
   transition:background .2s var(--ease), transform .2s var(--ease);
 }
 .header__phone:hover{ background:var(--c-primary-dark); transform:translateY(-1px); }
@@ -513,10 +513,10 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   gap:32px;
   padding:56px;
   border-radius:var(--r-xl);
-  background: linear-gradient(135deg, rgba(63,107,128,0.9), rgba(43,77,94,0.95)), 
+  background: linear-gradient(135deg, rgba(27,132,199,0.9), rgba(43,77,94,0.95)), 
               url('../images/voda.png') center / cover no-repeat;
   color:#fff;
-  box-shadow:0 24px 60px rgba(63,107,128,.25);
+  box-shadow:0 24px 60px rgba(27,132,199,.25);
   flex-wrap:wrap;
 }
 .cta-card__content h2{ font-size:clamp(24px, 3vw, 32px); margin-bottom:10px; color:#fff; letter-spacing:-.8px; }
@@ -1010,7 +1010,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
 .field__input:focus{
   outline:none;
   border-color:var(--c-primary);
-  box-shadow:0 0 0 4px rgba(63,107,128,.12);
+  box-shadow:0 0 0 4px rgba(27,132,199,.12);
 }
 .field__error{
   display:none;
@@ -1103,7 +1103,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
 .footer{
   margin-top:60px;
   padding:48px 0 26px;
-  background:linear-gradient(160deg, #2b4d5e 0%, #1c333e 100%);
+  background:linear-gradient(160deg, #0f5f94 0%, #092338 100%);
   color:#dbe4e7;
 }
 .footer__grid{
@@ -1185,7 +1185,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
   color:#fff;
   font-weight:800;
   font-size:17px;
-  box-shadow:0 10px 28px rgba(63,107,128,.35);
+  box-shadow:0 10px 28px rgba(27,132,199,.35);
 }
 
 /* ---------- 22. Адаптив ---------- */
@@ -1322,7 +1322,7 @@ img{
   .brand__icon svg{ width:30px; height:30px; }
   .brand__text b{ font-size:19px; }
   .brand__text small{ font-size:11px; }
-  .brand{ gap:8px; }
+  .brand{ gap:10px; }
 }
 
 /* === MOBILE POLISH === */
