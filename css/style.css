@@ -195,8 +195,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
 .hero{
   position:relative;
   padding:100px 0 120px;
-  background: linear-gradient(90deg, rgba(244,250,253,1) 0%, rgba(244,250,253,0.9) 45%, rgba(244,250,253,0) 100%), 
-              url('../images/hero.png') center right / cover no-repeat;
+  background: url('../images/hero-jug.png') center / cover no-repeat;
   overflow:hidden;
 }
 
@@ -1331,7 +1330,7 @@ html, body{ overflow-x:hidden; max-width:100%; }
 /* === FON BACKGROUND START (удалить этот блок, если не понравится) === */
 
 body{
-  background-image: url('../images/кувшин вода фон заглавный (1).png');
+  background-image: url('../images/hero-jug.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
