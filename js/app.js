@@ -6,90 +6,90 @@ const PRODUCTS = [
     badge: '№1 Лотос',
     name: 'Вода «Лотос» 19 л',
     desc: 'Наша фирменная питьевая вода для дома и офиса',
-    price: 250,
+    price: 100,
     unit: '₽',
-    img: 'images/water-19.png'
+    img: 'images/lotos-19.webp'
   },
   {
-    id: 'lotos-19-2',
-    category: 'water',
-    catLabel: 'Вода',
-    badge: 'Выгодно',
-    name: 'Вода «Лотос» — 2 бутыли по 19 л',
-    desc: 'Комплект из двух бутылей фирменной воды «Лотос»',
-    price: 480,
-    unit: '₽',
-    img: 'images/water-19-2.png'
-  },
-  {
-    id: 'water-classic-19',
+    id: 'lotos-5',
     category: 'water',
     catLabel: 'Вода',
     badge: '',
-    name: 'Питьевая вода 19 л (классик)',
-    desc: 'Дополнительная позиция питьевой воды в оборотной таре',
-    price: 240,
+    name: 'Вода «Лотос» 5 л',
+    desc: 'Удобный формат питьевой воды для дома и поездок',
+    price: 55,
     unit: '₽',
-    img: 'images/water-classic.png'
+    img: 'images/lotos-5.webp'
   },
   {
-    id: 'water-pack-5',
+    id: 'prirodny-10',
     category: 'water',
     catLabel: 'Вода',
     badge: '',
-    name: 'Вода 5 л (упаковка 6 шт.)',
-    desc: 'Удобный формат для поездок, дачи и кухни',
-    price: 450,
+    name: 'Природный источник 10 л',
+    desc: 'Питьевая вода в бутыли 10 литров',
+    price: 130,
     unit: '₽',
-    img: 'images/water-5.png'
+    img: 'images/prirod-10.webp'
   },
   {
-    id: 'pump-mech',
-    category: 'coolers',
-    catLabel: 'Кулеры и помпы',
+    id: 'arhyz-19',
+    category: 'water',
+    catLabel: 'Вода',
     badge: '',
-    name: 'Механическая помпа для бутыли 19 л',
-    desc: 'Простая и надёжная помпа без батареек',
-    price: 450,
+    name: 'Архыз 19 л',
+    desc: 'Горная питьевая вода в бутыли 19 литров',
+    price: 295,
     unit: '₽',
-    img: 'images/pump-mech.png'
+    img: 'images/arhyz.webp'
   },
   {
-    id: 'pump-usb',
-    category: 'coolers',
-    catLabel: 'Кулеры и помпы',
+    id: 'elbrusinka-19',
+    category: 'water',
+    catLabel: 'Вода',
     badge: '',
-    name: 'Электрическая помпа USB',
-    desc: 'Подача воды одним нажатием, зарядка по USB',
-    price: 890,
+    name: 'Эльбрусинка 19 л',
+    desc: 'Питьевая вода в бутыли 19 литров',
+    price: 270,
     unit: '₽',
-    img: 'images/pump.png'
+    img: 'images/elbrusinka.webp'
   },
   {
-    id: 'cooler-desktop',
-    category: 'coolers',
-    catLabel: 'Кулеры и помпы',
+    id: 'pompa-mech',
+    category: 'pumps',
+    catLabel: 'Помпы и пробки',
     badge: '',
-    name: 'Настольный кулер (нагрев + охлаждение)',
-    desc: 'Компактный кулер для горячей и прохладной воды',
-    price: 7490,
+    name: 'Помпа обыч. (механическая ПАРМА)',
+    desc: 'Механическая помпа для бутыли 19 л',
+    price: 350,
     unit: '₽',
-    img: 'images/cooler.png'
+    img: 'images/pompa-mech-parma.webp'
   },
   {
-    id: 'bottle-19',
-    category: 'accessories',
-    catLabel: 'Тара и аксессуары',
+    id: 'probka-el',
+    category: 'pumps',
+    catLabel: 'Помпы и пробки',
     badge: '',
-    name: 'Пустая бутыль 19 л (ПК)',
-    desc: 'Поликарбонатная бутыль для воды 19 л',
+    name: 'Пробка электро',
+    desc: 'Электрическая пробка-помпа для подачи воды',
     price: 550,
     unit: '₽',
-    img: 'images/bottle-19.png'
+    img: 'images/pompa-el-550.webp'
+  },
+  {
+    id: 'pompa-el',
+    category: 'pumps',
+    catLabel: 'Помпы и пробки',
+    badge: '',
+    name: 'Помпа электро',
+    desc: 'Электрическая помпа для бутылей',
+    price: 600,
+    unit: '₽',
+    img: 'images/pompa-el-600.webp'
   }
 ];
 
-const STORAGE_KEY = 'lotos_cart_v1';
+const STORAGE_KEY = 'lotos_cart_v2';
 let cart = loadCart();
 let activeCategory = 'all';
 
@@ -276,7 +276,13 @@ function renderCart() {
   if (!entries.length) {
     cartItemsContainer.innerHTML = `
       <div class="cart-empty">
-        <div class="cart-empty__icon">🛒</div>
+        <div class="cart-empty__icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+        </div>
         <h2>Корзина пока пуста</h2>
         <p>Добавьте воду «Лотос» или другие позиции, чтобы оформить заказ.</p>
         <button type="button" class="btn btn--primary" id="emptyGoCatalog">К популярным позициям</button>
@@ -316,7 +322,7 @@ function renderCart() {
             <input type="number" class="cart-qty-input" value="${qty}" min="1" max="99" aria-label="Количество" />
             <button type="button" class="cart-inc" aria-label="Увеличить">+</button>
           </div>
-          <button type="button" class="cart-item__remove" aria-label="Удалить позицию">✕</button>
+          <button type="button" class="cart-item__remove" aria-label="Удалить позицию">×</button>
         </div>
       </div>
     `;
@@ -412,7 +418,7 @@ checkoutForm?.addEventListener('submit', (e) => {
   checkoutFormWrap.hidden = true;
   checkoutSuccess.hidden = false;
   drawerTitle.textContent = 'Готово';
-  showToast('Заказ оформлен!');
+  showToast('Заказ оформлен');
 });
 
 newOrderBtn?.addEventListener('click', () => {
