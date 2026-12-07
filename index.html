@@ -32,11 +32,14 @@
 
       <div class="header__actions">
         <a href="tel:+78005553535" class="header__phone">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
           <span>8 (800) 555-35-35</span>
         </a>
 
         <button type="button" class="cart-btn" id="openCartBtn" aria-label="Открыть корзину">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <circle cx="9" cy="21" r="1" />
             <circle cx="20" cy="21" r="1" />
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
@@ -54,7 +57,7 @@
   </header>
 
   <main id="top">
-    <!-- Hero (без удалённого списка со скриншота) -->
+    <!-- Hero -->
     <section class="hero">
       <div class="container hero__in">
         <div class="hero__content">
@@ -66,26 +69,12 @@
             Вода «Лотос» с <span class="hero__title-accent">быстрой доставкой</span>
           </h1>
           <p class="hero__lead">
-            Наша фирменная питьевая вода «Лотос», а также проверенный ассортимент воды, кулеров и аксессуаров для дома и офиса.
+            Наша фирменная питьевая вода «Лотос», а также проверенный ассортимент воды, помп и оборудования для дома и офиса.
           </p>
           <div class="hero__cta">
             <a href="#catalog" class="btn btn--primary btn--lg">Популярные позиции</a>
             <a href="#business" class="btn btn--ghost btn--lg">Для компаний</a>
           </div>
-          <ul class="hero__stats">
-            <li>
-              <b>от 2 ч</b>
-              <span>Среднее время доставки</span>
-            </li>
-            <li>
-              <b>0 ₽</b>
-              <span>Доставка по городу</span>
-            </li>
-            <li>
-              <b>19 л</b>
-              <span>Стандартный объём</span>
-            </li>
-          </ul>
         </div>
       </div>
     </section>
@@ -103,12 +92,23 @@
         <div class="features-layout">
           <div class="features-list">
             <article class="feature">
-              <div class="feature__icon">💧</div>
+              <div class="feature__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                </svg>
+              </div>
               <h3>Фирменная вода «Лотос»</h3>
-              <p>Наш главный продукт — мягкая, сбалансированная вода для ежедневного питья, чая, кофе и дома.</p>
+              <p>Наш главный продукт для ежедневного питья, приготовления чая, кофе и дома.</p>
             </article>
             <article class="feature">
-              <div class="feature__icon">🚚</div>
+              <div class="feature__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect x="1" y="3" width="15" height="13" rx="2" />
+                  <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                  <circle cx="5.5" cy="18.5" r="2.5" />
+                  <circle cx="18.5" cy="18.5" r="2.5" />
+                </svg>
+              </div>
               <h3>Точные интервалы доставки</h3>
               <p>Привозим в выбранное время без долгого ожидания курьера.</p>
             </article>
@@ -116,7 +116,7 @@
 
           <article class="feature-highlight">
             <div class="feature-highlight__img">
-              <img src="images/katchestvo.png" alt="Контроль качества воды Лотос" />
+              <img src="images/katchestvo.webp" alt="Контроль качества воды Лотос" />
             </div>
             <div class="feature-highlight__content">
               <h3>Контроль качества и чистота тары</h3>
@@ -133,7 +133,7 @@
         <div class="section__head">
           <div>
             <h2 class="section__title">Популярные позиции</h2>
-            <p class="section__subtitle">Начнём с нашей фирменной воды «Лотос» и популярных позиций каталога</p>
+            <p class="section__subtitle">Первая позиция — наша фирменная вода «Лотос»</p>
           </div>
           <span class="catalog-bar__note" id="catalogCount">Показано: 8 позиций</span>
         </div>
@@ -142,8 +142,7 @@
           <div class="tabs" role="tablist" id="categoryTabs">
             <button type="button" class="tab is-active" data-category="all">Все (8)</button>
             <button type="button" class="tab" data-category="water">Вода</button>
-            <button type="button" class="tab" data-category="coolers">Кулеры и помпы</button>
-            <button type="button" class="tab" data-category="accessories">Тара и аксессуары</button>
+            <button type="button" class="tab" data-category="pumps">Помпы и пробки</button>
           </div>
         </div>
 
@@ -166,7 +165,7 @@
             <article class="step">
               <div class="step__num">01</div>
               <h3>Выберите позиции и количество</h3>
-              <p>Добавьте воду «Лотос», другие позиции, помпу или кулер в корзину.</p>
+              <p>Добавьте воду «Лотос», другие позиции воды, помпу или пробку в корзину.</p>
             </article>
             <article class="step">
               <div class="step__num">02</div>
@@ -181,7 +180,7 @@
           </div>
 
           <div class="steps-image">
-            <img src="images/doverie.png" alt="Доставка воды клиентам" />
+            <img src="images/doverie.webp" alt="Доставка воды клиентам" />
           </div>
         </div>
       </div>
@@ -192,15 +191,36 @@
       <div class="container">
         <div class="split-card">
           <div class="split-card__img">
-            <img src="images/biznes.png" alt="Доставка воды для офисов и бизнеса" />
+            <img src="images/biznes.webp" alt="Доставка воды для офисов и бизнеса" />
           </div>
           <div class="split-card__content">
             <h2 class="section__title">Решения для офисов и бизнеса</h2>
-            <p>Регулярные поставки воды «Лотос» и оборудования для офисов, кафе, салонов и производств.</p>
+            <p>Регулярные поставки воды «Лотос» и сопутствующего ассортимента для офисов, кафе, салонов и организаций.</p>
             <ul class="check-list">
-              <li><span data-icon>✓</span> Регулярный график поставок под ваш расход</li>
-              <li><span data-icon>✓</span> Подбор воды, кулеров и помп под задачу</li>
-              <li><span data-icon>✓</span> Удобные условия для постоянных клиентов</li>
+              <li>
+                <span data-icon aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                Регулярный график поставок под ваш расход
+              </li>
+              <li>
+                <span data-icon aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                Подбор воды, помп и тары под задачу
+              </li>
+              <li>
+                <span data-icon aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                Удобные условия для постоянных клиентов
+              </li>
             </ul>
             <a href="#contacts" class="btn btn--primary">Связаться с нами</a>
           </div>
@@ -212,7 +232,7 @@
     <section class="section section--tight">
       <div class="container">
         <div class="geo-banner">
-          <img src="images/yzhni.png" alt="Зона доставки" class="geo-banner__bg" />
+          <img src="images/yzhni.webp" alt="Зона доставки" class="geo-banner__bg" />
           <div class="geo-banner__overlay"></div>
           <div class="geo-banner__content">
             <h2>Оперативная доставка по району и городу</h2>
@@ -243,7 +263,7 @@
           </details>
           <details class="faq__item">
             <summary>Можно ли заказать несколько разных позиций сразу?</summary>
-            <p>Да, в корзину можно добавить воду «Лотос», другие позиции воды, помпу, кулер или бутыли сразу в одном заказе.</p>
+            <p>Да, в корзину можно добавить воду «Лотос», другие позиции воды, помпу или пробку сразу в одном заказе.</p>
           </details>
         </div>
       </div>
@@ -277,19 +297,35 @@
 
         <div class="contacts-grid">
           <div class="contact-card contact-card--accent">
-            <div class="contact-card__icon">📞</div>
+            <div class="contact-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </div>
             <span class="contact-card__label">Телефон</span>
             <span class="contact-card__value contact-card__value--phone">8 (800) 555-35-35</span>
             <a href="tel:+78005553535" class="btn btn--primary btn--sm">Позвонить</a>
           </div>
+
           <div class="contact-card">
-            <div class="contact-card__icon">✉️</div>
+            <div class="contact-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </div>
             <span class="contact-card__label">Почта</span>
             <span class="contact-card__value">zakaz@lotos-water.ru</span>
             <a href="mailto:zakaz@lotos-water.ru" class="btn btn--ghost btn--sm">Написать</a>
           </div>
+
           <div class="contact-card">
-            <div class="contact-card__icon">🕒</div>
+            <div class="contact-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
             <span class="contact-card__label">Режим работы</span>
             <span class="contact-card__value">Ежедневно, 07:00–23:00</span>
           </div>
@@ -334,7 +370,12 @@
   </footer>
 
   <!-- Мобильная кнопка звонка -->
-  <a href="tel:+78005553535" class="call-fab">Позвонить: 8 (800) 555-35-35</a>
+  <a href="tel:+78005553535" class="call-fab">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+    </svg>
+    <span>Позвонить: 8 (800) 555-35-35</span>
+  </a>
 
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -345,7 +386,7 @@
       <div class="cart-summary" style="position:static; max-width:960px; margin:0 auto;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
           <h2 class="cart-summary__title" id="drawerTitle" style="margin:0;">Корзина</h2>
-          <button type="button" class="btn btn--ghost btn--sm" id="closeCartBtn">Закрыть ✕</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="closeCartBtn">Закрыть</button>
         </div>
 
         <div id="cartItemsContainer" class="cart-main" style="margin-top:12px;"></div>
@@ -384,14 +425,18 @@
 
             <div class="checkout-actions">
               <button type="submit" class="btn btn--primary btn--lg btn--block">Подтвердить заказ</button>
-              <button type="button" class="btn btn--ghost btn--sm" id="backToCartBtn">← Назад в корзину</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="backToCartBtn">Назад в корзину</button>
             </div>
           </form>
         </div>
 
         <div id="checkoutSuccess" class="checkout-success" hidden>
-          <div class="checkout-success__icon">✓</div>
-          <h2>Заказ оформлен!</h2>
+          <div class="checkout-success__icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <h2>Заказ оформлен</h2>
           <p id="successSummaryText">Мы передали заявку и скоро свяжемся с вами.</p>
           <div class="checkout-success__actions">
             <button type="button" class="btn btn--primary" id="newOrderBtn">Вернуться к позициям</button>
