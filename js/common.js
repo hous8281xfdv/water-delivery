@@ -8,7 +8,7 @@
   const NAV = [
     { key: 'home',     href: 'index.html',    label: 'Главная' },
     { key: 'catalog',  href: 'catalog.html',  label: 'Каталог' },
-    { key: 'delivery', href: 'delivery.html', label: 'Доставка' },
+    { key: 'delivery', href: 'delivery.html', label: 'Доставка и оплата' },
     { key: 'contacts', href: 'contacts.html', label: 'Контакты' }
   ];
 
@@ -28,7 +28,12 @@
             <span class="brand__icon">${ICONS.logo}</span>
             <span class="brand__text"><b>Доставка воды</b></span>
           </a>
-          <nav class="nav" id="nav" aria-label="Основная навигация">${nav}</nav>
+          <nav class="nav" id="nav" aria-label="Основная навигация">${nav}
+            <div class="nav__extra">
+              <a class="btn btn--primary" href="tel:${TEL}">Позвонить</a>
+              <a class="btn btn--ghost" href="${MAX_URL}" target="_blank" rel="noopener">MAX</a>
+            </div>
+          </nav>
           <div class="header__actions">
             <a class="header__phone" href="tel:${TEL}">${ICONS.phone}<span>8-918-06-555-60</span></a>
             <a class="cart-btn" href="cart.html" aria-label="Корзина">
@@ -57,6 +62,7 @@
             <a href="catalog.html">Каталог</a>
             <a href="delivery.html">Доставка и оплата</a>
             <a href="contacts.html">Контакты</a>
+            <a href="privacy.html">Политика конфиденциальности</a>
           </div>
           <div class="footer__col">
             <div class="footer__title">Контакты</div>
@@ -72,7 +78,7 @@
         </div>
         <div class="container footer__bottom">
           <span>© <span data-year>2026</span> Доставка воды. Все права защищены.</span>
-          <span>Доставка, скидки и сроки — индивидуально с менеджером</span>
+          <a href="privacy.html">Политика конфиденциальности</a>
         </div>
       </footer>
       <a class="call-fab" href="tel:${TEL}">${ICONS.phone}<span>Позвонить</span></a>`;
