@@ -307,6 +307,126 @@
       .field-row{ grid-template-columns:1fr; }
       .call-fab{ display:flex; }
     }
+
+/* ============================================================
+   ПРАВКИ: главный экран без голубого градиента + карточки сеткой
+   ============================================================ */
+
+/* ---------- HERO ---------- */
+.hero{
+  background:#fff;
+  padding:56px 0 64px;
+  border-bottom:1px solid var(--c-border);
+}
+.hero::before{
+  inset:0 0 0 auto;
+  width:68%;
+  background:url('images/hero-bg.jpg') center / cover no-repeat;
+  -webkit-mask-image:linear-gradient(to right, transparent 0, #000 30%);
+          mask-image:linear-gradient(to right, transparent 0, #000 30%);
+  z-index:-1;
+}
+.hero::after{ display:none; }
+.hero__in{ min-height:440px; }
+.hero__content{ max-width:720px; }
+.hero .pill{ font-size:15px; padding:10px 20px; }
+.hero__title{
+  margin-top:26px;
+  font-size:clamp(40px, 5.4vw, 68px);
+  line-height:1.03;
+  letter-spacing:-2px;
+}
+.hero__lead{
+  margin-top:22px;
+  font-size:clamp(18px, 1.9vw, 22px);
+  line-height:1.5;
+  color:var(--c-text);
+  max-width:600px;
+}
+.hero__cta{ margin-top:34px; gap:14px; }
+.hero__cta .btn--lg{ padding:18px 34px; font-size:18px; }
+.hero__stats{
+  margin-top:36px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px 36px;
+  list-style:none;
+  padding:0;
+}
+.hero__stats li{ display:flex; flex-direction:column; gap:2px; }
+.hero__stats b{ font-size:26px; font-weight:800; color:var(--c-primary-dark); letter-spacing:-.8px; line-height:1.1; }
+.hero__stats span{ font-size:15px; color:var(--c-text-muted); }
+
+@media (max-width: 900px){
+  .hero{ padding:250px 0 48px; }
+  .hero::before{
+    inset:0 0 auto 0;
+    width:100%;
+    height:300px;
+    background-position:center 40%;
+    -webkit-mask-image:linear-gradient(to bottom, #000 55%, transparent 100%);
+            mask-image:linear-gradient(to bottom, #000 55%, transparent 100%);
+  }
+  .hero__in{ min-height:0; }
+  .hero__title{ font-size:clamp(36px, 10vw, 52px); letter-spacing:-1px; }
+  .hero__stats{ gap:14px 28px; margin-top:32px; }
+  .hero__stats b{ font-size:24px; }
+}
+
+/* ---------- КАТАЛОГ: сетка, фото товара видно целиком ---------- */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));
+  gap:20px;
+}
+.product-card{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+  padding:0;
+  overflow:hidden;
+}
+.product-card__media{
+  width:100%;
+  height:320px;
+  padding:16px;
+  background:#fff;
+  border:0;
+  border-bottom:1px solid var(--c-border);
+  border-radius:0;
+}
+.product-card__media img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.product-card__body{ padding:16px 20px 0; flex:1; }
+.product-card__foot{
+  flex-direction:column;
+  align-items:stretch;
+  gap:14px;
+  padding:14px 20px 20px;
+  border-top:0;
+}
+.product-card__controls{ flex-wrap:nowrap; }
+.product-card__controls .btn{ flex:1; width:auto; }
+.product-badge{ top:14px; left:14px; }
+
+@media (max-width: 720px){
+  .product-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
+  .product-card__media{ width:100%; height:220px; padding:10px; }
+  .product-card__body{ padding:12px 12px 0; }
+  .product-card__name{ font-size:15px; }
+  .product-card__foot{ padding:10px 12px 14px; gap:10px; }
+  .product-card__price{ font-size:20px; }
+  .product-card__controls{ flex-direction:column; align-items:stretch; width:100%; }
+  .product-card__controls .qty{ width:100%; justify-content:space-between; }
+  .product-card__controls .qty input{ flex:1; }
+}
+@media (max-width: 360px){
+  .product-grid{ grid-template-columns:1fr; }
+}
   </style>
 </head>
 <body>
@@ -358,6 +478,11 @@
             <a href="#catalog" class="btn btn--primary btn--lg">Перейти в каталог</a>
             <a href="#business" class="btn btn--ghost btn--lg">Для компаний</a>
           </div>
+          <ul class="hero__stats">
+            <li><b>08:00–20:00</b><span>время доставки</span></li>
+            <li><b>5 л и 19 л</b><span>фирменная вода «Лотос»</span></li>
+            <li><b>Анапа, Темрюк</b><span>район доставки</span></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -405,7 +530,7 @@
         <div class="section__head">
           <div>
             <h2 class="section__title">Каталог товаров</h2>
-            <p class="section__subtitle">Все позиции выведены столбцом с фотографиями и ценами</p>
+            <p class="section__subtitle">Все позиции с фотографиями и ценами</p>
           </div>
           <span class="catalog-bar__note" id="catalogCount">Показано: 19 позиций</span>
         </div>
