@@ -8,7 +8,29 @@
   const root = document.querySelector('[data-checkout]');
   if (!root) return;
 
-  const TIME_SLOTS = ['08:00 – 12:00', '12:00 – 16:00', '16:00 – 20:00', 'По согласованию с менеджером'];
+  const SLOTS = [
+    { label: '08:00 – 12:00', end: 12 },
+    { label: '12:00 – 16:00', end: 16 },
+    { label: '16:00 – 20:00', end: 20 },
+    { label: 'По согласованию с менеджером', end: 99 }
+  ];
+  const MONTHS = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+  const WEEKDAYS = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const toISO = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const addDays = (n) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + n);
+  const todayISO = toISO(addDays(0));
+  // после 20:00 на сегодня уже не заказать
+  const minISO = now.getHours() >= 20 ? toISO(addDays(1)) : todayISO;
+  const dayChips = [0, 1, 2]
+    .map((n) => ({ iso: toISO(addDays(n)), date: addDays(n), n }))
+    .filter((c) => c.iso >= minISO)
+    .map((c, i) => ({
+      iso: c.iso,
+      label: (c.n === 0 ? 'Сегодня' : c.n === 1 ? 'Завтра' : 'Послезавтра') + ', ' + c.date.getDate() + ' ' + MONTHS[c.date.getMonth()]
+    }));
 
   if (!Cart.items().length) {
     root.innerHTML = `
@@ -46,7 +68,6 @@
       </aside>`;
   }
 
-  const today = new Date().toISOString().slice(0, 10);
 
   root.innerHTML = `
     <form class="checkout" novalidate>
@@ -75,24 +96,29 @@
           </div>
         </fieldset>
 
+        <fieldset class="fieldset">
+          <legend class="fieldset__title" data-when-title>Дата и время доставки</legend>
+          <div class="date-chips">
+            ${dayChips.map((c, i) => `<label class="chip"><input type="radio" name="dayChip" value="${c.iso}"${i === 0 ? ' checked' : ''}><span>${c.label}</span></label>`).join('')}
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="field__label" for="f-date">Другая дата</label>
+              <input class="field__input" id="f-date" name="date" type="date" min="${minISO}" value="${minISO}">
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-time">Удобное время</label>
+              <select class="field__input" id="f-time" name="time"></select>
+            </div>
+          </div>
+        </fieldset>
+
         <fieldset class="fieldset" data-delivery-fields>
           <legend class="fieldset__title">Адрес и пожелания по доставке</legend>
           <div class="field field--wide" data-field="address">
             <label class="field__label" for="f-address">Адрес <span class="field__req">*</span></label>
             <input class="field__input" id="f-address" name="address" type="text" autocomplete="street-address" placeholder="Населённый пункт, улица, дом, квартира">
             <span class="field__error">Укажите адрес доставки</span>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label class="field__label" for="f-date">Желаемая дата</label>
-              <input class="field__input" id="f-date" name="date" type="date" min="${today}" value="${today}">
-            </div>
-            <div class="field">
-              <label class="field__label" for="f-time">Время</label>
-              <select class="field__input" id="f-time" name="time">
-                ${TIME_SLOTS.map(t => `<option>${t}</option>`).join('')}
-              </select>
-            </div>
           </div>
           <p class="fieldset__hint">Стоимость доставки, скидки и сроки — всё обговаривается индивидуально с менеджером.</p>
         </fieldset>
@@ -113,8 +139,12 @@
         </fieldset>
 
         <div class="checkout-actions">
+          <label class="consent" data-consent>
+            <input type="checkbox" name="consent">
+            <span>Я согласен на обработку персональных данных и ознакомился с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a></span>
+          </label>
           <button class="btn btn--primary btn--lg btn--block" type="submit">Отправить заказ в MAX</button>
-          <p class="checkout-actions__hint">Нажимая кнопку, вы формируете заявку для менеджера. Стоимость доставки, скидки и сроки обговариваются индивидуально.</p>
+          <p class="checkout-actions__hint">Заявка уйдёт менеджеру в MAX. Стоимость доставки, скидки и сроки он обговорит с вами отдельно.</p>
         </div>
       </div>
 
@@ -128,6 +158,38 @@
   const addressInput = form.querySelector('[name="address"]');
   const dateInput = form.querySelector('[name="date"]');
   const timeInput = form.querySelector('[name="time"]');
+  const whenTitle = form.querySelector('[data-when-title]');
+  const consentBox = form.querySelector('[name="consent"]');
+  const consentLabel = form.querySelector('[data-consent]');
+
+  function renderSlots() {
+    const isToday = dateInput.value === todayISO;
+    const hour = new Date().getHours();
+    const prev = timeInput.value;
+    timeInput.innerHTML = SLOTS.map((t) =>
+      `<option value="${t.label}"${isToday && t.end <= hour ? ' disabled' : ''}>${t.label}</option>`
+    ).join('');
+    const ok = Array.from(timeInput.options).find((o) => o.value === prev && !o.disabled);
+    timeInput.value = ok ? ok.value : (Array.from(timeInput.options).find((o) => !o.disabled) || {}).value;
+  }
+
+  function syncChips() {
+    form.querySelectorAll('[name="dayChip"]').forEach((r) => { r.checked = r.value === dateInput.value; });
+  }
+
+  form.querySelectorAll('[name="dayChip"]').forEach((r) => {
+    r.addEventListener('change', () => {
+      dateInput.value = r.value;
+      renderSlots();
+    });
+  });
+  dateInput.addEventListener('change', () => {
+    if (!dateInput.value || dateInput.value < minISO) dateInput.value = minISO;
+    syncChips();
+    renderSlots();
+  });
+  consentBox.addEventListener('change', () => consentLabel.classList.remove('has-error'));
+  renderSlots();
 
   function formatPhone(raw) {
     const digits = raw.replace(/\D/g, '');
@@ -162,6 +224,7 @@
       const isPickup = form.querySelector('[name="deliveryType"]:checked').value === 'pickup';
       deliveryFields.hidden = isPickup;
       pickupHint.hidden = !isPickup;
+      whenTitle.textContent = isPickup ? 'Когда заберёте' : 'Дата и время доставки';
     });
   });
 
@@ -195,7 +258,10 @@
     setError(phoneField, !phoneOk);
     setError(addrField, !addrOk);
 
-    return nameOk && phoneOk && addrOk;
+    const consentOk = consentBox.checked;
+    consentLabel.classList.toggle('has-error', !consentOk);
+
+    return nameOk && phoneOk && addrOk && consentOk;
   }
 
   function buildMessage() {
@@ -215,18 +281,16 @@
     ).join('\n');
 
     const parts = [
-      'Новый заказ с сайта «Доставка воды»',
+      'Новый заказ с сайта',
       '',
       `Имя: ${name}`,
       `Телефон: ${phone}`,
       `Способ: ${isDelivery ? 'Доставка' : 'Самовывоз'}`,
     ];
 
-    if (isDelivery) {
-      parts.push(`Адрес: ${address}`);
-      if (date) parts.push(`Желаемая дата: ${formatDate(date)}`);
-      if (time) parts.push(`Время: ${time}`);
-    }
+    if (isDelivery) parts.push(`Адрес: ${address}`);
+    if (date) parts.push(`${isDelivery ? 'Дата доставки' : 'Когда заберёт'}: ${formatDate(date)}`);
+    if (time) parts.push(`Время: ${time}`);
 
     parts.push(`Оплата: ${payment}`);
     parts.push('Доставка, скидки и сроки: индивидуально с менеджером');
@@ -239,13 +303,14 @@
 
   function formatDate(iso) {
     const [y, m, d] = iso.split('-');
-    return `${d}.${m}.${y}`;
+    const wd = WEEKDAYS[new Date(+y, +m - 1, +d).getDay()];
+    return `${d}.${m}.${y} (${wd})`;
   }
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!validate()) {
-      const firstError = form.querySelector('.field.has-error');
+      const firstError = form.querySelector('.field.has-error, .consent.has-error');
       if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
