@@ -39,7 +39,7 @@
       <div class="cart-empty">
         <div class="cart-empty__icon">${ICONS.cart}</div>
         <h2>Корзина пуста</h2>
-        <p>Добавьте воду и оборудование из каталога — оформим доставку в день заказа.</p>
+        <p>Добавьте воду и оборудование из каталога — оформим заказ и согласуем детали с менеджером.</p>
         <a class="btn btn--primary btn--lg" href="catalog.html">Перейти в каталог</a>
       </div>`;
   }
@@ -56,9 +56,7 @@
     const ctaEl   = aside.querySelector('[data-cart-checkout]');
 
     if (subEl)  subEl.textContent  = Cart.formatMoney(Cart.subtotal());
-    if (delEl)  delEl.textContent  = items.length
-      ? (d.amount === 0 ? 'Бесплатно' : 'Уточнит менеджер')
-      : '—';
+    if (delEl)  delEl.textContent  = items.length ? 'Индивидуально с менеджером' : '—';
     if (totEl)  totEl.textContent  = Cart.formatMoney(Cart.total());
     if (noteEl) noteEl.textContent = d.note || '';
     if (ctaEl)  ctaEl.hidden = items.length === 0;
@@ -78,39 +76,43 @@
     paintSummary();
   }
 
-  /* ---------- События ---------- */
-
   wrap.addEventListener('click', (e) => {
-    const inc = e.target.closest('[data-inc]');
-    const dec = e.target.closest('[data-dec]');
-    const rem = e.target.closest('[data-remove]');
-    const items = Cart.items();
+    const incBtn = e.target.closest('[data-inc]');
+    if (incBtn) {
+      const id = incBtn.dataset.inc;
+      const item = Cart.items().find(i => i.product.id === id);
+      if (item) Cart.setQty(id, item.qty + 1);
+      return;
+    }
 
-    if (inc) {
-      const item = items.find(i => i.product.id === inc.dataset.inc);
-      if (item) Cart.setQty(item.product.id, item.qty + 1);
-    } else if (dec) {
-      const item = items.find(i => i.product.id === dec.dataset.dec);
-      if (item) Cart.setQty(item.product.id, Math.max(1, item.qty - 1));
-    } else if (rem) {
-      Cart.remove(rem.dataset.remove);
+    const decBtn = e.target.closest('[data-dec]');
+    if (decBtn) {
+      const id = decBtn.dataset.dec;
+      const item = Cart.items().find(i => i.product.id === id);
+      if (item) Cart.setQty(id, Math.max(1, item.qty - 1));
+      return;
+    }
+
+    const remBtn = e.target.closest('[data-remove]');
+    if (remBtn) {
+      Cart.remove(remBtn.dataset.remove);
     }
   });
 
   wrap.addEventListener('change', (e) => {
     const input = e.target.closest('[data-qty]');
     if (!input) return;
-    const qty = parseInt(input.value, 10);
-    Cart.setQty(input.dataset.qty, isNaN(qty) ? 0 : qty);
+    const id = input.dataset.qty;
+    const val = parseInt(input.value, 10);
+    Cart.setQty(id, isNaN(val) || val < 1 ? 1 : val);
   });
 
   if (aside) {
-    const clearBtn = aside.querySelector('[data-cart-clear]');
-    if (clearBtn) {
-      clearBtn.addEventListener('click', () => {
-        if (confirm('Очистить корзину?')) Cart.clear();
-      });
-    }
+    aside.addEventListener('click', (e) => {
+      if (e.target.closest('[data-cart-clear]')) {
+        Cart.clear();
+      }
+    });
   }
 
   window.addEventListener('cart:updated', render);
