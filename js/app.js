@@ -4,66 +4,176 @@ const PRODUCTS = [
     category: 'water',
     catLabel: 'Наш продукт',
     badge: '№1 Лотос',
-    name: 'Вода «Лотос» 19 л',
-    desc: 'Наша фирменная питьевая вода для дома и офиса',
+    name: 'Лотос 19л',
+    desc: 'Наша фирменная питьевая вода 19 л',
     price: 100,
     unit: '₽',
     img: 'images/lotos-19.webp'
+  },
+  {
+    id: 'goryachiy-2008-15',
+    category: 'water',
+    catLabel: 'Вода',
+    badge: '',
+    name: 'Горячий ключ 2008 1,5л газ/не газ',
+    desc: 'Питьевая вода 1,5 л (газированная / негазированная)',
+    price: 35,
+    unit: '₽',
+    img: 'images/goryachiy-klyuch.webp'
   },
   {
     id: 'lotos-5',
     category: 'water',
     catLabel: 'Вода',
     badge: '',
-    name: 'Вода «Лотос» 5 л',
-    desc: 'Удобный формат питьевой воды для дома и поездок',
+    name: 'Лотос 5л',
+    desc: 'Фирменная вода «Лотос» в бутыли 5 л',
     price: 55,
     unit: '₽',
     img: 'images/lotos-5.webp'
   },
   {
-    id: 'prirodny-10',
+    id: 'dombay-19',
     category: 'water',
     catLabel: 'Вода',
     badge: '',
-    name: 'Природный источник 10 л',
-    desc: 'Питьевая вода в бутыли 10 литров',
-    price: 130,
+    name: 'Домбай минерал 19л',
+    desc: 'Минеральная природная вода 19 л',
+    price: 245,
     unit: '₽',
-    img: 'images/prirod-10.webp'
+    img: 'images/dombay.webp'
+  },
+  {
+    id: 'chernogolovka-19',
+    category: 'water',
+    catLabel: 'Вода',
+    badge: '',
+    name: 'Черноголовка 19л',
+    desc: 'Питьевая вода 19 л',
+    price: 250,
+    unit: '₽',
+    img: 'images/chernogolovka.webp'
   },
   {
     id: 'arhyz-19',
     category: 'water',
     catLabel: 'Вода',
     badge: '',
-    name: 'Архыз 19 л',
-    desc: 'Горная питьевая вода в бутыли 19 литров',
+    name: 'Архыз 19л',
+    desc: 'Горная питьевая вода 19 л',
     price: 295,
     unit: '₽',
     img: 'images/arhyz.webp'
+  },
+  {
+    id: 'pilgrim-19',
+    category: 'water',
+    catLabel: 'Вода',
+    badge: '',
+    name: 'Пилигрим 19л',
+    desc: 'Природная питьевая вода 19 л',
+    price: 330,
+    unit: '₽',
+    img: 'images/pilgrim.webp'
+  },
+  {
+    id: 'yarastu-19',
+    category: 'water',
+    catLabel: 'Вода',
+    badge: '',
+    name: 'Ярасту 19л',
+    desc: 'Питьевая вода 19 л',
+    price: 215,
+    unit: '₽',
+    img: 'images/yarastu.webp'
   },
   {
     id: 'elbrusinka-19',
     category: 'water',
     catLabel: 'Вода',
     badge: '',
-    name: 'Эльбрусинка 19 л',
-    desc: 'Питьевая вода в бутыли 19 литров',
+    name: 'Эльбрусинка 19л',
+    desc: 'Питьевая вода 19 л',
     price: 270,
     unit: '₽',
     img: 'images/elbrusinka.webp'
   },
   {
-    id: 'pompa-mech',
-    category: 'pumps',
-    catLabel: 'Помпы и пробки',
+    id: 'prirod-10',
+    category: 'water',
+    catLabel: 'Вода',
     badge: '',
-    name: 'Помпа обыч. (механическая ПАРМА)',
-    desc: 'Механическая помпа для бутыли 19 л',
+    name: 'Природный источник 10л',
+    desc: 'Питьевая вода в бутыли 10 л',
+    price: 130,
+    unit: '₽',
+    img: 'images/prirod-10.webp'
+  },
+  {
+    id: 'kristalnaya-19',
+    category: 'water',
+    catLabel: 'Вода',
+    badge: '',
+    name: 'Кристальная 19л',
+    desc: 'Питьевая вода 19 л',
+    price: 170,
+    unit: '₽',
+    img: 'images/kristalnaya.webp'
+  },
+  {
+    id: 'erivan-19',
+    category: 'water',
+    catLabel: 'Вода',
+    badge: '',
+    name: 'Эривань 19л',
+    desc: 'Питьевая вода 19 л',
+    price: 180,
+    unit: '₽',
+    img: 'images/erivan.webp'
+  },
+  {
+    id: 'gornaya-vershina-19',
+    category: 'water',
+    catLabel: 'Вода',
+    badge: '',
+    name: 'Горная вершина 19л',
+    desc: 'Питьевая вода 19 л',
+    price: 180,
+    unit: '₽',
+    img: 'images/gornaya-vershina.webp'
+  },
+  {
+    id: 'prezidium-19',
+    category: 'water',
+    catLabel: 'Вода',
+    badge: '',
+    name: 'Президиум 19л',
+    desc: 'Питьевая вода 19 л',
+    price: 180,
+    unit: '₽',
+    img: 'images/prezidium.webp'
+  },
+  {
+    id: 'gorny-klyuch-19',
+    category: 'water',
+    catLabel: 'Вода',
+    badge: '',
+    name: 'Горный ключ 19л',
+    desc: 'Питьевая вода 19 л',
+    price: 170,
+    unit: '₽',
+    img: 'images/gorny-klyuch.webp'
+  },
+  {
+    id: 'tara-19',
+    category: 'tara',
+    catLabel: 'Тара',
+    badge: '',
+    name: 'Пустая тара 19л',
+    desc: 'Бутыль 19 литров для питьевой воды',
     price: 350,
     unit: '₽',
-    img: 'images/pompa-mech-parma.webp'
+    img: 'images/tara-19.webp'
   },
   {
     id: 'probka-el',
@@ -71,7 +181,7 @@ const PRODUCTS = [
     catLabel: 'Помпы и пробки',
     badge: '',
     name: 'Пробка электро',
-    desc: 'Электрическая пробка-помпа для подачи воды',
+    desc: 'Электрическая пробка-помпа для бутыли',
     price: 550,
     unit: '₽',
     img: 'images/pompa-el-550.webp'
@@ -82,14 +192,25 @@ const PRODUCTS = [
     catLabel: 'Помпы и пробки',
     badge: '',
     name: 'Помпа электро',
-    desc: 'Электрическая помпа для бутылей',
+    desc: 'Электрическая помпа для подачи воды',
     price: 600,
     unit: '₽',
     img: 'images/pompa-el-600.webp'
+  },
+  {
+    id: 'pompa-mech',
+    category: 'pumps',
+    catLabel: 'Помпы и пробки',
+    badge: '',
+    name: 'Помпа обыч.',
+    desc: 'Механическая помпа для бутыли',
+    price: 350,
+    unit: '₽',
+    img: 'images/pompa-mech-parma.webp'
   }
 ];
 
-const STORAGE_KEY = 'lotos_cart_v2';
+const STORAGE_KEY = 'lotos_catalog_v3';
 let cart = loadCart();
 let activeCategory = 'all';
 
@@ -99,7 +220,6 @@ const tabsContainer = document.getElementById('categoryTabs');
 const cartBadge = document.getElementById('cartBadge');
 const toastEl = document.getElementById('toast');
 
-// Бургер и навигация
 const burgerBtn = document.getElementById('burgerBtn');
 const navEl = document.getElementById('nav');
 
@@ -117,7 +237,6 @@ navEl?.querySelectorAll('a').forEach((link) => {
   });
 });
 
-// Toast
 let toastTimer;
 function showToast(message) {
   toastEl.textContent = message;
@@ -128,7 +247,6 @@ function showToast(message) {
   }, 2400);
 }
 
-// Корзина
 function loadCart() {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
@@ -195,7 +313,7 @@ function renderProducts() {
       <div class="product-card__foot">
         <div class="product-card__price">${p.price.toLocaleString('ru-RU')} <small>${p.unit}</small></div>
         <div class="product-card__controls">
-          <div class="qty qty--card">
+          <div class="qty">
             <button type="button" class="qty-dec" aria-label="Уменьшить">−</button>
             <input type="number" class="qty-input" value="1" min="1" max="99" aria-label="Количество" />
             <button type="button" class="qty-inc" aria-label="Увеличить">+</button>
@@ -235,7 +353,6 @@ tabsContainer?.addEventListener('click', (e) => {
   renderProducts();
 });
 
-// Модалка корзины и оформления
 const cartDrawer = document.getElementById('cartDrawer');
 const openCartBtn = document.getElementById('openCartBtn');
 const closeCartBtn = document.getElementById('closeCartBtn');
@@ -284,8 +401,8 @@ function renderCart() {
           </svg>
         </div>
         <h2>Корзина пока пуста</h2>
-        <p>Добавьте воду «Лотос» или другие позиции, чтобы оформить заказ.</p>
-        <button type="button" class="btn btn--primary" id="emptyGoCatalog">К популярным позициям</button>
+        <p>Добавьте воду «Лотос» или другие позиции из каталога.</p>
+        <button type="button" class="btn btn--primary" id="emptyGoCatalog">Перейти в каталог</button>
       </div>
     `;
     cartTotalsBlock.hidden = true;
@@ -328,12 +445,8 @@ function renderCart() {
     `;
   }).join('');
 
-  const delivery = subtotal >= 600 ? 0 : 150;
-  const total = subtotal + delivery;
-
   document.getElementById('subtotalPrice').textContent = `${subtotal.toLocaleString('ru-RU')} ₽`;
-  document.getElementById('deliveryPrice').textContent = delivery === 0 ? 'Бесплатно' : `${delivery} ₽`;
-  document.getElementById('totalPrice').textContent = `${total.toLocaleString('ru-RU')} ₽`;
+  document.getElementById('totalPrice').textContent = `${subtotal.toLocaleString('ru-RU')} ₽`;
 }
 
 cartItemsContainer?.addEventListener('click', (e) => {
@@ -406,12 +519,12 @@ checkoutForm?.addEventListener('submit', (e) => {
 
   if (!valid) return;
 
-  const slot = checkoutForm.querySelector('input[name="slot"]:checked')?.value || 'в течение дня';
+  const slot = checkoutForm.querySelector('input[name="slot"]:checked')?.value || '08:00–20:00';
   const name = document.getElementById('clientName').value.trim();
   const address = document.getElementById('clientAddress').value.trim();
 
   document.getElementById('successSummaryText').textContent =
-    `${name}, заявка на адрес «${address}» (интервал ${slot}) принята. Скоро свяжемся с вами.`;
+    `${name}, заявка на адрес «${address}» (время ${slot}) принята. Свяжемся с вами в рабочее время (08:00–20:00).`;
 
   cart = {};
   saveCart();
