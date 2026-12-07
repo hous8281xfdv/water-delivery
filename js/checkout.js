@@ -1,5 +1,5 @@
 /* ============================================================
-   Оформление заказа без бэкенда: формируем текст и открываем WhatsApp.
+   Оформление заказа без бэкенда: формируем текст и открываем MAX.
    ============================================================ */
 
 (function () {
@@ -8,9 +8,7 @@
   const root = document.querySelector('[data-checkout]');
   if (!root) return;
 
-  const TIME_SLOTS = ['08:00 – 12:00', '12:00 – 16:00', '16:00 – 20:00', 'Как можно быстрее'];
-
-  /* ---------- Пустая корзина ---------- */
+  const TIME_SLOTS = ['08:00 – 12:00', '12:00 – 16:00', '16:00 – 20:00', 'По согласованию с менеджером'];
 
   if (!Cart.items().length) {
     root.innerHTML = `
@@ -22,8 +20,6 @@
       </div>`;
     return;
   }
-
-  /* ---------- Разметка ---------- */
 
   function summaryHTML() {
     const items = Cart.items();
@@ -42,8 +38,8 @@
           <h2 class="cart-summary__title">Ваш заказ</h2>
           <div class="checkout-lines">${lines}</div>
           <div class="cart-summary__row"><span>Товары</span><span>${Cart.formatMoney(Cart.subtotal())}</span></div>
-          <div class="cart-summary__row"><span>Доставка</span><span>${d.amount === 0 ? 'Бесплатно' : 'Уточнит менеджер'}</span></div>
-          <div class="cart-summary__row cart-summary__row--total"><span>Всего</span><span>${Cart.formatMoney(Cart.total())}</span></div>
+          <div class="cart-summary__row"><span>Доставка и скидки</span><span>Индивидуально с менеджером</span></div>
+          <div class="cart-summary__row cart-summary__row--total"><span>Сумма товаров</span><span>${Cart.formatMoney(Cart.total())}</span></div>
           <p class="cart-summary__note">${d.note || ''}</p>
           <a class="cart-summary__edit" href="cart.html">Изменить состав</a>
         </div>
@@ -80,7 +76,7 @@
         </fieldset>
 
         <fieldset class="fieldset" data-delivery-fields>
-          <legend class="fieldset__title">Адрес доставки</legend>
+          <legend class="fieldset__title">Адрес и пожелания по доставке</legend>
           <div class="field field--wide" data-field="address">
             <label class="field__label" for="f-address">Адрес <span class="field__req">*</span></label>
             <input class="field__input" id="f-address" name="address" type="text" autocomplete="street-address" placeholder="Населённый пункт, улица, дом, квартира">
@@ -88,7 +84,7 @@
           </div>
           <div class="field-row">
             <div class="field">
-              <label class="field__label" for="f-date">Дата</label>
+              <label class="field__label" for="f-date">Желаемая дата</label>
               <input class="field__input" id="f-date" name="date" type="date" min="${today}" value="${today}">
             </div>
             <div class="field">
@@ -98,34 +94,32 @@
               </select>
             </div>
           </div>
+          <p class="fieldset__hint">Стоимость доставки, скидки и сроки — всё обговаривается индивидуально с менеджером.</p>
         </fieldset>
 
         <fieldset class="fieldset">
           <legend class="fieldset__title">Оплата</legend>
           <div class="chips">
             <label class="chip"><input type="radio" name="payment" value="Наличными" checked><span>Наличными</span></label>
-            <label class="chip"><input type="radio" name="payment" value="Переводом на карту"><span>Перевод на карту</span></label>
-            <label class="chip"><input type="radio" name="payment" value="Картой курьеру"><span>Картой курьеру</span></label>
+            <label class="chip"><input type="radio" name="payment" value="Переводом"><span>Переводом</span></label>
           </div>
         </fieldset>
 
         <fieldset class="fieldset">
           <legend class="fieldset__title">Комментарий</legend>
           <div class="field">
-            <textarea class="field__input" name="comment" rows="3" placeholder="Например: код домофона, этаж, пожелания по времени"></textarea>
+            <textarea class="field__input" name="comment" rows="3" placeholder="Например: код домофона, этаж, пожелания по времени, скидкам и доставке"></textarea>
           </div>
         </fieldset>
 
         <div class="checkout-actions">
-          <button class="btn btn--primary btn--lg btn--block" type="submit">Отправить заказ в WhatsApp</button>
-          <p class="checkout-actions__hint">Нажимая кнопку, вы подтверждаете заказ. Менеджер свяжется с вами для подтверждения.</p>
+          <button class="btn btn--primary btn--lg btn--block" type="submit">Отправить заказ в MAX</button>
+          <p class="checkout-actions__hint">Нажимая кнопку, вы формируете заявку для менеджера. Стоимость доставки, скидки и сроки обговариваются индивидуально.</p>
         </div>
       </div>
 
       ${summaryHTML()}
     </form>`;
-
-  /* ---------- Логика ---------- */
 
   const form = root.querySelector('form');
   const deliveryFields = form.querySelector('[data-delivery-fields]');
@@ -135,7 +129,6 @@
   const dateInput = form.querySelector('[name="date"]');
   const timeInput = form.querySelector('[name="time"]');
 
-  /* Маска телефона */
   function formatPhone(raw) {
     const digits = raw.replace(/\D/g, '');
     let d = digits;
@@ -164,7 +157,6 @@
     if (phoneInput.value === '+7 (') phoneInput.value = '';
   });
 
-  /* Переключение доставка / самовывоз */
   form.querySelectorAll('[name="deliveryType"]').forEach(radio => {
     radio.addEventListener('change', () => {
       const isPickup = form.querySelector('[name="deliveryType"]:checked').value === 'pickup';
@@ -173,7 +165,6 @@
     });
   });
 
-  /* Ошибки */
   function setError(field, hasError) {
     if (!field) return;
     field.classList.toggle('has-error', hasError);
@@ -186,7 +177,6 @@
   addressInput.addEventListener('input', () => clearError(addressInput.closest('.field')));
   form.querySelector('[name="name"]').addEventListener('input', (e) => clearError(e.target.closest('.field')));
 
-  /* Валидация */
   function validate() {
     const name = form.querySelector('[name="name"]').value.trim();
     const phoneDigits = phoneInput.value.replace(/\D/g, '');
@@ -208,7 +198,6 @@
     return nameOk && phoneOk && addrOk;
   }
 
-  /* Текст заказа */
   function buildMessage() {
     const name = form.querySelector('[name="name"]').value.trim();
     const phone = phoneInput.value.trim();
@@ -220,7 +209,6 @@
     const comment = form.querySelector('[name="comment"]').value.trim();
 
     const items = Cart.items();
-    const d = Cart.delivery();
 
     const lines = items.map(i =>
       `— ${i.product.name}${i.product.desc ? ' (' + i.product.desc + ')' : ''} × ${i.qty} = ${Cart.formatMoney(i.product.price * i.qty)}`
@@ -236,16 +224,15 @@
 
     if (isDelivery) {
       parts.push(`Адрес: ${address}`);
-      if (date) parts.push(`Дата: ${formatDate(date)}`);
+      if (date) parts.push(`Желаемая дата: ${formatDate(date)}`);
       if (time) parts.push(`Время: ${time}`);
     }
 
     parts.push(`Оплата: ${payment}`);
+    parts.push('Доставка, скидки и сроки: индивидуально с менеджером');
     if (comment) parts.push(`Комментарий: ${comment}`);
     parts.push('', 'Состав заказа:', lines, '');
-    parts.push(`Товары: ${Cart.formatMoney(Cart.subtotal())}`);
-    parts.push(`Доставка: ${d.amount === 0 ? 'Бесплатно' : 'Уточнит менеджер'}`);
-    parts.push(`Итого: ${Cart.formatMoney(Cart.total())}`);
+    parts.push(`Сумма товаров: ${Cart.formatMoney(Cart.subtotal())}`);
 
     return parts.join('\n');
   }
@@ -255,7 +242,6 @@
     return `${d}.${m}.${y}`;
   }
 
-  /* Отправка */
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!validate()) {
@@ -265,22 +251,27 @@
     }
 
     const text = buildMessage();
-    const url = `https://wa.me/${Cart.WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
 
+    const url = Cart.MAX_URL;
     window.open(url, '_blank', 'noopener');
 
     Cart.clear();
-    showSuccess(url);
+    showSuccess(url, text);
   });
 
-  function showSuccess(url) {
+  function showSuccess(url, text) {
+    const safeText = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
     root.innerHTML = `
       <div class="checkout-success">
         <div class="checkout-success__icon">${ICONS.check}</div>
         <h2>Заказ сформирован</h2>
-        <p>Мы открыли WhatsApp с вашим заказом — отправьте сообщение менеджеру. Если WhatsApp не открылся, нажмите кнопку ниже или позвоните нам.</p>
+        <p>Текст заявки скопирован в буфер обмена (на случай, если нужно вставить его вручную). Откройте MAX и отправьте сообщение менеджеру — стоимость доставки, скидки и сроки обговариваются индивидуально.</p>
+        <pre class="checkout-preview">${safeText}</pre>
         <div class="checkout-success__actions">
-          <a class="btn btn--primary btn--lg" href="${url}" target="_blank" rel="noopener">Открыть WhatsApp</a>
+          <a class="btn btn--primary btn--lg" href="${url}" target="_blank" rel="noopener">Открыть MAX</a>
           <a class="btn btn--ghost btn--lg" href="tel:+79180655560">${ICONS.phone}Позвонить</a>
         </div>
         <a class="checkout-success__back" href="catalog.html">Вернуться в каталог</a>
