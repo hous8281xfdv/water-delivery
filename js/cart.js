@@ -6,8 +6,7 @@
   'use strict';
 
   const KEY = 'dw_cart_v1';
-  const WHATSAPP_NUMBER = '79180655560';
-  const FREE_DELIVERY_19L = 5;
+  const MAX_URL = 'https://max.ru';
 
   function read() {
     try {
@@ -29,7 +28,7 @@
   }
 
   const Cart = {
-    WHATSAPP_NUMBER,
+    MAX_URL,
 
     items() {
       const raw = read();
@@ -56,16 +55,15 @@
 
     delivery() {
       const items = this.items();
-      if (!items.length) return { amount: 0, free: true, note: '' };
-      if (this.count19l() >= FREE_DELIVERY_19L) {
-        return { amount: 0, free: true, note: 'Бесплатно от 5 бутылок 19 л' };
-      }
-      return { amount: null, free: false, note: 'Стоимость доставки уточнит менеджер при подтверждении' };
+      if (!items.length) return { amount: null, note: '' };
+      return {
+        amount: null,
+        note: 'Стоимость доставки, скидки и сроки — всё обговаривается индивидуально с менеджером'
+      };
     },
 
     total() {
-      const d = this.delivery();
-      return this.subtotal() + (d.amount || 0);
+      return this.subtotal();
     },
 
     add(id, qty) {
