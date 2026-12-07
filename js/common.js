@@ -13,7 +13,7 @@
   ];
 
   const TEL = '+79180655560';
-  const WA  = 'https://wa.me/79180655560';
+  const MAX_URL = 'https://max.ru';
 
   function headerHTML() {
     const active = document.body.dataset.page || '';
@@ -26,7 +26,7 @@
         <div class="container header__in">
           <a class="brand" href="index.html">
             <span class="brand__icon">${ICONS.logo}</span>
-            <span class="brand__text"><b>Доставка воды</b><small>Анапа · Темрюк</small></span>
+            <span class="brand__text"><b>Доставка воды</b></span>
           </a>
           <nav class="nav" id="nav" aria-label="Основная навигация">${nav}</nav>
           <div class="header__actions">
@@ -44,7 +44,6 @@
   }
 
   function footerHTML() {
-    // ... (остается без изменений) ...
     return `
       <footer class="footer">
         <div class="container footer__grid">
@@ -64,16 +63,16 @@
             <a href="tel:${TEL}">8-918-06-555-60</a>
             <span>ст. Старотитаровская,<br>пер. Юность, 13</span>
             <span>Ежедневно 08:00–20:00</span>
-            <a href="${WA}" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="${MAX_URL}" target="_blank" rel="noopener">MAX</a>
           </div>
           <div class="footer__col">
             <div class="footer__title">Реквизиты</div>
-            <span class="muted">ИП / ООО «___»<br>ИНН ___<br>ОГРН ___</span>
+            <span class="muted">ИП Стрижак Владимир Валентинович<br>ИНН 235206732330<br>ОГРНИП 31923750027047</span>
           </div>
         </div>
         <div class="container footer__bottom">
-          <span>© <span data-year>2025</span> Доставка воды. Все права защищены.</span>
-          <span>От 5 бутылок 19 л — доставка бесплатно</span>
+          <span>© <span data-year>2026</span> Доставка воды. Все права защищены.</span>
+          <span>Доставка, скидки и сроки — индивидуально с менеджером</span>
         </div>
       </footer>
       <a class="call-fab" href="tel:${TEL}">${ICONS.phone}<span>Позвонить</span></a>`;
@@ -100,7 +99,6 @@
   }
 
   function initBurger() {
-    // ... (без изменений) ...
     const burger = document.getElementById('burger');
     const nav = document.getElementById('nav');
     if (!burger || !nav) return;
@@ -119,7 +117,6 @@
   }
 
   function initCartCount() {
-    // ... (без изменений) ...
     const badges = document.querySelectorAll('[data-cart-count]');
     if (!badges.length) return;
 
@@ -142,8 +139,7 @@
   function initFeatured() {
     const grid = document.querySelector('[data-featured]');
     if (!grid) return;
-    
-    // Выводим хиты (у которых featured: true), ограничиваем 6 штуками для красоты
+
     const featuredProducts = window.PRODUCTS
       .filter(p => p.featured)
       .slice(0, 6);
@@ -153,25 +149,24 @@
       .join('');
   }
 
-  /* ---------- ОБНОВЛЕННАЯ Карточка товара ---------- */
   function productCardHTML(p) {
     return `
       <article class="product-card" data-id="${p.id}">
         ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
-        
+
         <div class="product-card__media">
           <img src="${getProductImage(p)}" alt="${p.name} ${p.desc}" loading="lazy">
         </div>
-        
+
         <div class="product-card__body">
           <div class="product-card__cat">${p.category === 'water' ? 'Вода' : 'Оборудование'}</div>
           <h3 class="product-card__name">${p.name}</h3>
           <p class="product-card__desc">${p.desc || ''}</p>
         </div>
-        
+
         <div class="product-card__foot">
           <div class="product-card__price">${p.price}<small>₽</small></div>
-          
+
           <div class="product-card__controls">
             <div class="qty qty--card">
               <button type="button" data-qty-minus="${p.id}" aria-label="Уменьшить количество">-</button>
@@ -184,10 +179,7 @@
       </article>`;
   }
 
-  /* ---------- Глобальная логика кликов ---------- */
-  
   document.addEventListener('click', (e) => {
-    // 1. Управление количеством (Минус)
     const btnMinus = e.target.closest('[data-qty-minus]');
     if (btnMinus) {
       const input = document.querySelector(`[data-qty-input="${btnMinus.dataset.qtyMinus}"]`);
@@ -198,7 +190,6 @@
       return;
     }
 
-    // 2. Управление количеством (Плюс)
     const btnPlus = e.target.closest('[data-qty-plus]');
     if (btnPlus) {
       const input = document.querySelector(`[data-qty-input="${btnPlus.dataset.qtyPlus}"]`);
@@ -209,13 +200,12 @@
       return;
     }
 
-    // 3. Добавление в корзину (считываем введенное количество)
     const btnAdd = e.target.closest('[data-add]');
     if (btnAdd) {
       const id = btnAdd.dataset.add;
       const input = document.querySelector(`[data-qty-input="${id}"]`);
       let qty = 1;
-      
+
       if (input) {
         qty = parseInt(input.value, 10);
         if (isNaN(qty) || qty < 1) qty = 1;
@@ -223,13 +213,11 @@
 
       Cart.add(id, qty);
       showToast(`Добавлено в корзину: ${qty} шт.`);
-      
-      // Сбрасываем счетчик обратно на 1 после добавления
+
       if (input) input.value = 1;
     }
   });
 
-  // Валидация ввода количества вручную
   document.addEventListener('change', (e) => {
     const input = e.target.closest('[data-qty-input]');
     if (input) {
@@ -239,7 +227,6 @@
   });
 
   function showToast(text) {
-    // ... (без изменений) ...
     let el = document.getElementById('toast');
     if (!el) {
       el = document.createElement('div');
