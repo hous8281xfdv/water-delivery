@@ -1,187 +1,424 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Доставка питьевой воды — Анапа и Темрюкский район | 8-918-06-555-60</title>
-  <meta name="description" content="Доставка питьевой воды, помп и тары по Анапскому и Темрюкскому району. Ежедневно 08:00–20:00. Телефон: 8-918-06-555-60.">
-  <meta name="theme-color" content="#0288d1">
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лотос — Доставка питьевой воды и оборудования</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body data-page="home">
-  <div id="site-header"></div>
+<body>
+  <header class="header">
+    <div class="container header__in">
+      <a href="#top" class="brand">
+        <span class="brand__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <b>Лотос</b>
+          <small>Доставка воды домой и в офис</small>
+        </span>
+      </a>
 
-  <main>
-    <!-- HERO SECTION -->
+      <nav class="nav" id="nav">
+        <a href="#features" class="active">Преимущества</a>
+        <a href="#catalog">Популярные позиции</a>
+        <a href="#steps">Как заказать</a>
+        <a href="#business">Бизнесу</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="tel:+78005553535" class="header__phone">
+          <span>8 (800) 555-35-35</span>
+        </a>
+
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="Открыть корзину">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <button type="button" class="burger" id="burgerBtn" aria-label="Меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero (без удалённого списка со скриншота) -->
     <section class="hero">
       <div class="container hero__in">
         <div class="hero__content">
-          <span class="pill"><span class="dot"></span>08:00–20:00 · Без выходных</span>
-          <h1 class="hero__title">Доставка воды<br><span class="hero__title-accent">в Анапу и Темрюкский район</span></h1>
-          <p class="hero__lead">Питьевая и минеральная вода, помпы и тара. Стоимость доставки, скидки и сроки — всё обговаривается индивидуально с менеджером.</p>
+          <span class="pill">
+            <span class="dot"></span>
+            Доставляем ежедневно с 07:00 до 23:00
+          </span>
+          <h1 class="hero__title">
+            Вода «Лотос» с <span class="hero__title-accent">быстрой доставкой</span>
+          </h1>
+          <p class="hero__lead">
+            Наша фирменная питьевая вода «Лотос», а также проверенный ассортимент воды, кулеров и аксессуаров для дома и офиса.
+          </p>
           <div class="hero__cta">
-            <a class="btn btn--primary btn--lg" href="catalog.html">Перейти в каталог <span class="btn__ico" data-icon="arrowRight"></span></a>
-            <a class="btn btn--ghost btn--lg" href="tel:+79180655560">8-918-06-555-60</a>
+            <a href="#catalog" class="btn btn--primary btn--lg">Популярные позиции</a>
+            <a href="#business" class="btn btn--ghost btn--lg">Для компаний</a>
           </div>
-          <ul class="hero__highlights">
-            <li><span data-icon="check"></span> Вода, помпы и тара в наличии</li>
-            <li><span data-icon="check"></span> Скидки и сроки — по согласованию с менеджером</li>
-            <li><span data-icon="check"></span> Магазин и самовывоз в ст. Старотитаровской</li>
+          <ul class="hero__stats">
+            <li>
+              <b>от 2 ч</b>
+              <span>Среднее время доставки</span>
+            </li>
+            <li>
+              <b>0 ₽</b>
+              <span>Доставка по городу</span>
+            </li>
+            <li>
+              <b>19 л</b>
+              <span>Стандартный объём</span>
+            </li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- FEATURES SECTION (С картинкой katchestvo.png) -->
-    <section class="section">
+    <!-- Преимущества -->
+    <section class="section" id="features">
       <div class="container">
+        <div class="section__head">
+          <div>
+            <h2 class="section__title">Почему выбирают нас</h2>
+            <p class="section__subtitle">Собственный ключевой продукт «Лотос» и надёжный сервис доставки</p>
+          </div>
+        </div>
+
         <div class="features-layout">
           <div class="features-list">
             <article class="feature">
-              <div class="feature__icon" data-icon="truck"></div>
-              <h3>Индивидуальные условия</h3>
-              <p>По Анапскому и Темрюкскому району. Стоимость доставки, скидки и сроки — всё обговаривается индивидуально с менеджером.</p>
+              <div class="feature__icon">💧</div>
+              <h3>Фирменная вода «Лотос»</h3>
+              <p>Наш главный продукт — мягкая, сбалансированная вода для ежедневного питья, чая, кофе и дома.</p>
             </article>
             <article class="feature">
-              <div class="feature__icon" data-icon="clock"></div>
-              <h3>Ежедневно 08:00 – 20:00</h3>
-              <p>Работаем без выходных. Свой магазин в ст. Старотитаровской — можно забрать самому.</p>
+              <div class="feature__icon">🚚</div>
+              <h3>Точные интервалы доставки</h3>
+              <p>Привозим в выбранное время без долгого ожидания курьера.</p>
             </article>
           </div>
-          <div class="feature-highlight">
+
+          <article class="feature-highlight">
             <div class="feature-highlight__img">
-              <img src="images/katchestvo.png" alt="Проверенное качество воды в Анапе и Темрюкском районе" loading="lazy">
+              <img src="images/katchestvo.png" alt="Контроль качества воды Лотос" />
             </div>
             <div class="feature-highlight__content">
-              <div class="feature__icon" data-icon="shield"></div>
-              <h3>Проверенное качество</h3>
-              <p>Только сертифицированная вода от официальных поставщиков.</p>
+              <h3>Контроль качества и чистота тары</h3>
+              <p>Тщательная подготовка бутылей и контроль качества на каждом этапе перед отправкой клиенту.</p>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- POPULAR PRODUCTS -->
-    <section class="section section--alt">
+    <!-- Популярные позиции (8 карточек, первая — Лотос) -->
+    <section class="section section--alt" id="catalog">
       <div class="container">
         <div class="section__head">
           <div>
             <h2 class="section__title">Популярные позиции</h2>
-            <p class="section__subtitle">Хиты среди постоянных клиентов — вода и оборудование</p>
+            <p class="section__subtitle">Начнём с нашей фирменной воды «Лотос» и популярных позиций каталога</p>
           </div>
-          <a class="link-arrow" href="catalog.html">Весь каталог <span class="btn__ico" data-icon="arrowRight"></span></a>
+          <span class="catalog-bar__note" id="catalogCount">Показано: 8 позиций</span>
         </div>
-        <div class="product-grid" data-featured></div>
+
+        <div class="catalog-bar">
+          <div class="tabs" role="tablist" id="categoryTabs">
+            <button type="button" class="tab is-active" data-category="all">Все (8)</button>
+            <button type="button" class="tab" data-category="water">Вода</button>
+            <button type="button" class="tab" data-category="coolers">Кулеры и помпы</button>
+            <button type="button" class="tab" data-category="accessories">Тара и аксессуары</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
       </div>
     </section>
 
-    <!-- STEPS SECTION (С картинкой doverie.png) -->
-    <section class="section">
+    <!-- Как заказать -->
+    <section class="section" id="steps">
       <div class="container">
-        <div class="section__head section__head--center">
+        <div class="section__head">
           <div>
-            <h2 class="section__title">Как оформить заказ</h2>
-            <p class="section__subtitle">Три простых шага — вода у вас дома или в офисе</p>
+            <h2 class="section__title">Как сделать заказ</h2>
+            <p class="section__subtitle">Три простых шага до свежей воды на столе</p>
           </div>
         </div>
+
         <div class="steps-layout">
           <div class="steps">
-            <div class="step"><div class="step__num">01</div><h3>Выберите товары</h3><p>Добавьте воду и оборудование в корзину. Поможем подобрать объём — позвоните.</p></div>
-            <div class="step"><div class="step__num">02</div><h3>Оформите заказ</h3><p>Укажите имя, телефон и адрес. Заявка уйдёт нам в MAX или по звонку.</p></div>
-            <div class="step"><div class="step__num">03</div><h3>Получите доставку</h3><p>Сроки, стоимость доставки и скидки согласуем индивидуально с менеджером.</p></div>
+            <article class="step">
+              <div class="step__num">01</div>
+              <h3>Выберите позиции и количество</h3>
+              <p>Добавьте воду «Лотос», другие позиции, помпу или кулер в корзину.</p>
+            </article>
+            <article class="step">
+              <div class="step__num">02</div>
+              <h3>Укажите адрес и время</h3>
+              <p>Выберите удобный интервал доставки и способ оплаты.</p>
+            </article>
+            <article class="step">
+              <div class="step__num">03</div>
+              <h3>Получите заказ у двери</h3>
+              <p>Курьер доставит заказ по адресу и поднимет на этаж.</p>
+            </article>
           </div>
+
           <div class="steps-image">
-            <img src="images/doverie.png" alt="Курьер доставляет питьевую воду в Анапе" loading="lazy">
+            <img src="images/doverie.png" alt="Доставка воды клиентам" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- B2B / BUSINESS SECTION (С картинкой biznes.png) -->
-    <section class="section section--alt">
+    <!-- Бизнесу -->
+    <section class="section section--alt" id="business">
       <div class="container">
         <div class="split-card">
           <div class="split-card__img">
-            <img src="images/biznes.png" alt="Доставка воды для офисов и гостиниц в Анапе и Темрюке" loading="lazy">
+            <img src="images/biznes.png" alt="Доставка воды для офисов и бизнеса" />
           </div>
           <div class="split-card__content">
-            <h2 class="section__title">Доставка для офисов, отелей и бизнеса</h2>
-            <p>Обеспечим бесперебойную поставку питьевой воды для ваших сотрудников и гостей. Работаем с юридическими лицами, гостиницами и гостевыми домами.</p>
+            <h2 class="section__title">Решения для офисов и бизнеса</h2>
+            <p>Регулярные поставки воды «Лотос» и оборудования для офисов, кафе, салонов и производств.</p>
             <ul class="check-list">
-              <li><span data-icon="check"></span> Индивидуальные условия, скидки и сроки от объёма</li>
-              <li><span data-icon="check"></span> Договор и закрывающие документы</li>
-              <li><span data-icon="check"></span> Гибкий график завоза</li>
+              <li><span data-icon>✓</span> Регулярный график поставок под ваш расход</li>
+              <li><span data-icon>✓</span> Подбор воды, кулеров и помп под задачу</li>
+              <li><span data-icon>✓</span> Удобные условия для постоянных клиентов</li>
             </ul>
-            <a class="btn btn--primary btn--lg" href="contacts.html">Связаться с нами</a>
+            <a href="#contacts" class="btn btn--primary">Связаться с нами</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- GEOGRAPHY (С картинкой yzhni.png) -->
-    <section class="section">
+    <!-- География -->
+    <section class="section section--tight">
       <div class="container">
         <div class="geo-banner">
-          <img src="images/yzhni.png" alt="География доставки: Анапа и Темрюкский район" loading="lazy" class="geo-banner__bg">
+          <img src="images/yzhni.png" alt="Зона доставки" class="geo-banner__bg" />
           <div class="geo-banner__overlay"></div>
           <div class="geo-banner__content">
-            <h2>География доставки</h2>
-            <p>Осуществляем доставку по всему Анапскому и Темрюкскому району: от станиц до отдаленных поселков. Сроки и стоимость согласуются индивидуально с менеджером.</p>
+            <h2>Оперативная доставка по району и городу</h2>
+            <p>Привозим заказы домой и в организации в согласованное время.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SHOP / PICKUP (С картинкой ilystraxia.png) -->
-    <section class="section section--alt">
+    <!-- FAQ -->
+    <section class="section" id="faq">
       <div class="container">
-        <div class="split-card split-card--reverse">
-          <div class="split-card__content">
-            <h2 class="section__title">Наш магазин и самовывоз</h2>
-            <p>Хотите забрать воду самостоятельно? Приезжайте в наш магазин в станице Старотитаровской.</p>
-            <div class="info-block">
-              <div class="info-block__item">
-                <span class="info-block__label">Адрес</span>
-                <span class="info-block__value">Темрюкский район,<br>ст. Старотитаровская, пер. Юность, 13</span>
-              </div>
-              <div class="info-block__item">
-                <span class="info-block__label">Режим работы</span>
-                <span class="info-block__value">Ежедневно с 08:00 до 20:00</span>
-              </div>
-            </div>
-            <a class="btn btn--ghost btn--lg" href="contacts.html">Как добраться</a>
+        <div class="section__head">
+          <div>
+            <h2 class="section__title">Частые вопросы</h2>
+            <p class="section__subtitle">Коротко о заказе, обмене тары и оплате</p>
           </div>
-          <div class="split-card__img">
-            <img src="images/ilystraxia.png" alt="Магазин доставки воды в ст. Старотитаровской" loading="lazy">
-          </div>
+        </div>
+
+        <div class="faq">
+          <details class="faq__item">
+            <summary>Как происходит обмен пустых бутылей 19 л?</summary>
+            <p>При доставке курьер забирает пустую оборотную бутыль и оставляет полную. Если тары пока нет, её можно добавить в заказ отдельно.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Как можно оплатить заказ?</summary>
+            <p>Оплата доступна при получении наличными или переводом/картой, а также по безналичному расчёту для компаний.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Можно ли заказать несколько разных позиций сразу?</summary>
+            <p>Да, в корзину можно добавить воду «Лотос», другие позиции воды, помпу, кулер или бутыли сразу в одном заказе.</p>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- CTA SECTION (С картинкой voda.png) -->
-    <section class="section section--cta">
+    <!-- CTA -->
+    <section class="section--cta">
       <div class="container">
         <div class="cta-card">
           <div class="cta-card__content">
-            <h2>Нужна вода?</h2>
-            <p>Позвоните — стоимость доставки, скидки и сроки обговариваются индивидуально с менеджером.</p>
+            <h2>Закажите воду «Лотос» прямо сейчас</h2>
+            <p>Выберите нужные позиции в списке выше или позвоните нам для оформления заказа.</p>
           </div>
           <div class="cta-card__actions">
-            <a class="btn btn--primary btn--lg" href="tel:+79180655560"><span class="btn__ico" data-icon="phone"></span>8-918-06-555-60</a>
-            <a class="btn btn--ghost btn--lg" href="catalog.html">В каталог</a>
+            <a href="#catalog" class="btn btn--primary btn--lg">К популярным позициям</a>
+            <a href="tel:+78005553535" class="btn btn--ghost btn--lg">Позвонить</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="section section--alt" id="contacts">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2 class="section__title">Контакты</h2>
+            <p class="section__subtitle">Свяжитесь с нами для заказа и консультации</p>
+          </div>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card contact-card--accent">
+            <div class="contact-card__icon">📞</div>
+            <span class="contact-card__label">Телефон</span>
+            <span class="contact-card__value contact-card__value--phone">8 (800) 555-35-35</span>
+            <a href="tel:+78005553535" class="btn btn--primary btn--sm">Позвонить</a>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card__icon">✉️</div>
+            <span class="contact-card__label">Почта</span>
+            <span class="contact-card__value">zakaz@lotos-water.ru</span>
+            <a href="mailto:zakaz@lotos-water.ru" class="btn btn--ghost btn--sm">Написать</a>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card__icon">🕒</div>
+            <span class="contact-card__label">Режим работы</span>
+            <span class="contact-card__value">Ежедневно, 07:00–23:00</span>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <div id="site-footer"></div>
+  <!-- Футер -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <div class="footer__brand">Лотос</div>
+          <p>Доставка питьевой воды «Лотос», сопутствующей воды и оборудования.</p>
+        </div>
+        <div class="footer__col">
+          <div class="footer__title">Навигация</div>
+          <a href="#features">Преимущества</a>
+          <a href="#catalog">Популярные позиции</a>
+          <a href="#steps">Как заказать</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer__col">
+          <div class="footer__title">Клиентам</div>
+          <a href="#business">Для бизнеса</a>
+          <a href="#contacts">Контакты</a>
+        </div>
+        <div class="footer__col">
+          <div class="footer__title">Связь</div>
+          <a href="tel:+78005553535">8 (800) 555-35-35</a>
+          <a href="mailto:zakaz@lotos-water.ru">zakaz@lotos-water.ru</a>
+          <span>07:00 — 23:00 без выходных</span>
+        </div>
+      </div>
 
-  <script src="js/products.js"></script>
-  <script src="js/icons.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/common.js"></script>
-  <script src="js/protect.js"></script>
+      <div class="footer__bottom">
+        <span>© 2026 Лотос. Все права защищены.</span>
+        <span>Чистая вода каждый день</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Мобильная кнопка звонка -->
+  <a href="tel:+78005553535" class="call-fab">Позвонить: 8 (800) 555-35-35</a>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Корзина / Оформление заказа -->
+  <div id="cartDrawer" hidden style="position:fixed; inset:0; z-index:150; background:rgba(22,48,63,.45); backdrop-filter:blur(4px); overflow-y:auto; padding:24px 0;">
+    <div class="container">
+      <div class="cart-summary" style="position:static; max-width:960px; margin:0 auto;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <h2 class="cart-summary__title" id="drawerTitle" style="margin:0;">Корзина</h2>
+          <button type="button" class="btn btn--ghost btn--sm" id="closeCartBtn">Закрыть ✕</button>
+        </div>
+
+        <div id="cartItemsContainer" class="cart-main" style="margin-top:12px;"></div>
+
+        <div id="checkoutFormWrap" hidden style="margin-top:16px;">
+          <form class="checkout-form" id="checkoutForm" novalidate>
+            <div class="fieldset">
+              <div class="fieldset__title">Данные для доставки</div>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="clientName">Имя <span class="field__req">*</span></label>
+                  <input class="field__input" id="clientName" name="name" type="text" placeholder="Алексей" required />
+                  <span class="field__error">Введите ваше имя</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="clientPhone">Телефон <span class="field__req">*</span></label>
+                  <input class="field__input" id="clientPhone" name="phone" type="tel" placeholder="+7 (999) 123-45-67" required />
+                  <span class="field__error">Укажите телефон для связи</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="clientAddress">Адрес доставки <span class="field__req">*</span></label>
+                <input class="field__input" id="clientAddress" name="address" type="text" placeholder="Укажите адрес доставки" required />
+                <span class="field__error">Укажите адрес доставки</span>
+              </div>
+              <div class="field">
+                <span class="field__label">Интервал доставки</span>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="slot" value="09:00–11:00" checked /><span>09:00–11:00</span></label>
+                  <label class="chip"><input type="radio" name="slot" value="11:00–14:00" /><span>11:00–14:00</span></label>
+                  <label class="chip"><input type="radio" name="slot" value="14:00–18:00" /><span>14:00–18:00</span></label>
+                  <label class="chip"><input type="radio" name="slot" value="18:00–21:00" /><span>18:00–21:00</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="checkout-actions">
+              <button type="submit" class="btn btn--primary btn--lg btn--block">Подтвердить заказ</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="backToCartBtn">← Назад в корзину</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="checkoutSuccess" class="checkout-success" hidden>
+          <div class="checkout-success__icon">✓</div>
+          <h2>Заказ оформлен!</h2>
+          <p id="successSummaryText">Мы передали заявку и скоро свяжемся с вами.</p>
+          <div class="checkout-success__actions">
+            <button type="button" class="btn btn--primary" id="newOrderBtn">Вернуться к позициям</button>
+          </div>
+        </div>
+
+        <div id="cartTotalsBlock" style="margin-top:12px;">
+          <div class="cart-summary__row">
+            <span>Товары</span>
+            <span id="subtotalPrice">0 ₽</span>
+          </div>
+          <div class="cart-summary__row">
+            <span>Доставка</span>
+            <span id="deliveryPrice">0 ₽</span>
+          </div>
+          <div class="cart-summary__row cart-summary__row--total">
+            <span>Итого</span>
+            <span id="totalPrice">0 ₽</span>
+          </div>
+          <p class="cart-summary__note">Бесплатная доставка при заказе от 600 ₽.</p>
+          <button type="button" class="btn btn--primary btn--block" id="goCheckoutBtn">Перейти к оформлению</button>
+          <button type="button" class="cart-summary__clear" id="clearCartBtn">Очистить корзину</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
 </body>
 </html>
