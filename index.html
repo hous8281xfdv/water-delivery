@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Лотос — Доставка питьевой воды и оборудования</title>
+  <title>Доставка воды — питьевая вода и оборудование в Анапе и Темрюкском районе</title>
   <style>
     :root{
       --c-bg:            #eef6fb;
@@ -93,7 +93,8 @@
     .brand__icon{ color:var(--c-primary); display:flex; }
     .brand__icon svg{ width:36px; height:36px; }
     .brand__text{ display:flex; flex-direction:column; line-height:1.1; }
-    .brand__text b{ font-size:24px; letter-spacing:-.5px; }
+    .brand__text b{ font-size:28px; font-weight:800; letter-spacing:-.5px; white-space:nowrap; }
+    @media (max-width:640px){ .brand__text b{ font-size:19px; } .brand__text small{ font-size:11px; } .brand{ gap:10px; } .brand__icon svg{ width:30px; height:30px; } }
     .brand__text small{ margin-top:3px; font-size:13px; color:var(--c-text-muted); font-weight:600; }
 
     .nav{ display:flex; gap:6px; margin-left:auto; font-size:15px; font-weight:600; }
@@ -129,7 +130,7 @@
     .hero__content{ max-width:600px; }
     .pill{ display:inline-flex; align-items:center; gap:8px; padding:8px 16px; background:#fff; border:1px solid var(--c-border); border-radius:999px; font-size:13px; font-weight:700; color:var(--c-primary-dark); box-shadow:var(--sh-sm); }
     .dot{ width:8px; height:8px; border-radius:50%; background:var(--c-success); }
-    .hero__title{ margin-top:20px; font-size:clamp(34px, 5vw, 52px); line-height:1.08; color:var(--c-primary-dark); }
+    .hero__title{ margin-top:20px; font-size:clamp(40px, 7vw, 68px); line-height:1.08; color:var(--c-primary-dark); }
     .hero__title-accent{ color:var(--c-primary); }
     .hero__lead{ margin-top:16px; font-size:17px; color:var(--c-text-muted); max-width:500px; }
     .hero__cta{ margin-top:26px; display:flex; flex-wrap:wrap; gap:12px; }
@@ -576,8 +577,8 @@ html{ scroll-padding-top:calc(var(--header-h) + 8px); scroll-behavior:smooth; }
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" /></svg>
         </span>
         <span class="brand__text">
-          <b>Лотос</b>
-          <small>Доставка воды домой и в офис</small>
+          <b>Доставка воды</b>
+          <small>Домой и в офис</small>
         </span>
       </a>
 
@@ -614,15 +615,15 @@ html{ scroll-padding-top:calc(var(--header-h) + 8px); scroll-behavior:smooth; }
       <div class="container hero__in">
         <div class="hero__content">
           <span class="pill"><span class="dot"></span>График доставки: 08:00–20:00</span>
-          <h1 class="hero__title">Вода «Лотос» с <span class="hero__title-accent">доставкой по адресу</span></h1>
-          <p class="hero__lead">Вода «Лотос», другие марки питьевой воды, пустая тара, помпы и ручки для бутылей. Привозим каждый день с 08:00 до 20:00.</p>
+          <h1 class="hero__title">Доставка воды <span class="hero__title-accent">по вашему адресу</span></h1>
+          <p class="hero__lead">Питьевая вода разных марок, пустая тара, помпы и ручки для бутылей. Привозим каждый день с 08:00 до 20:00.</p>
           <div class="hero__cta">
             <a href="#catalog" class="btn btn--primary btn--lg">Перейти в каталог</a>
             <a href="#business" class="btn btn--ghost btn--lg">Для компаний</a>
           </div>
           <ul class="hero__stats">
             <li><b>08:00–20:00</b><span>время доставки</span></li>
-            <li><b>5 л и 19 л</b><span>фирменная вода «Лотос»</span></li>
+            <li><b>1,5–19 л</b><span>питьевая вода разных марок</span></li>
             <li><b>Анапа, Темрюк</b><span>район доставки</span></li>
           </ul>
         </div>
@@ -640,8 +641,8 @@ html{ scroll-padding-top:calc(var(--header-h) + 8px); scroll-behavior:smooth; }
         <div class="features-grid">
             <article class="feature">
               <div class="feature__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" /></svg></div>
-              <h3>Вода «Лотос»</h3>
-              <p>Фирменная вода 19 л и 5 л стоит в каталоге первой. Рядом другие марки: от 1,5 до 19 литров.</p>
+              <h3>Вода на любой вкус</h3>
+              <p>Питьевая вода разных марок: от 1,5 до 19 литров. Воду, тару и помпу можно взять одним заказом.</p>
             </article>
             <article class="feature">
               <div class="feature__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg></div>
@@ -861,7 +862,7 @@ html{ scroll-padding-top:calc(var(--header-h) + 8px); scroll-behavior:smooth; }
     <div class="container">
       <div class="footer__grid">
         <div class="footer__col">
-          <div class="footer__brand">Лотос</div>
+          <div class="footer__brand">Доставка воды</div>
           <p>Доставка питьевой воды, тары, помп и ручек по Анапскому и Темрюкскому району.</p>
         </div>
         <div class="footer__col">
@@ -886,7 +887,7 @@ html{ scroll-padding-top:calc(var(--header-h) + 8px); scroll-behavior:smooth; }
         </div>
       </div>
       <div class="footer__bottom">
-        <span>© 2026 Лотос. Все права защищены.</span>
+        <span>© 2026 Доставка воды. Все права защищены.</span>
         <span><a href="privacy.html">Политика конфиденциальности</a></span>
       </div>
     </div>
@@ -965,9 +966,7 @@ html{ scroll-padding-top:calc(var(--header-h) + 8px); scroll-behavior:smooth; }
 
   <script>
     const PRODUCTS = [
-      { id: 'lotos-19', category: 'water', catLabel: 'Наш продукт', badge: '№1 Лотос', name: 'Лотос 19л', desc: 'Наша фирменная питьевая вода 19 л', price: 100, img: 'images/lotos-19.webp' },
       { id: 'goryachiy-2008-15', category: 'water', catLabel: 'Вода', badge: '', name: 'Горячий ключ 2008 1,5л газ/не газ', desc: 'Питьевая вода 1,5 л (газированная / негазированная)', price: 35, img: 'images/goryachiy-klyuch.webp' },
-      { id: 'lotos-5', category: 'water', catLabel: 'Вода', badge: '', name: 'Лотос 5л', desc: 'Фирменная вода «Лотос» в бутыли 5 л', price: 55, img: 'images/lotos-5.webp' },
       { id: 'dombay-19', category: 'water', catLabel: 'Вода', badge: '', name: 'Домбай минерал 19л', desc: 'Минеральная природная вода 19 л', price: 245, img: 'images/dombay.webp' },
       { id: 'chernogolovka-19', category: 'water', catLabel: 'Вода', badge: '', name: 'Черноголовка 19л', desc: 'Питьевая вода 19 л', price: 250, img: 'images/chernogolovka.webp' },
       { id: 'arhyz-19', category: 'water', catLabel: 'Вода', badge: '', name: 'Архыз 19л', desc: 'Горная питьевая вода 19 л', price: 295, img: 'images/arhyz.webp' },
@@ -980,6 +979,8 @@ html{ scroll-padding-top:calc(var(--header-h) + 8px); scroll-behavior:smooth; }
       { id: 'gornaya-vershina-19', category: 'water', catLabel: 'Вода', badge: '', name: 'Горная вершина 19л', desc: 'Питьевая вода 19 л', price: 180, img: 'images/gornaya-vershina.webp' },
       { id: 'prezidium-19', category: 'water', catLabel: 'Вода', badge: '', name: 'Президиум 19л', desc: 'Питьевая вода 19 л', price: 180, img: 'images/prezidium.webp' },
       { id: 'gorny-klyuch-19', category: 'water', catLabel: 'Вода', badge: '', name: 'Горный ключ 19л', desc: 'Питьевая вода 19 л', price: 170, img: 'images/gorny-klyuch.webp' },
+      { id: 'lotos-19', category: 'water', catLabel: 'Вода', badge: '', name: 'Лотос 19л', desc: 'Питьевая вода 19 л', price: 100, img: 'images/lotos-19.webp' },
+      { id: 'lotos-5', category: 'water', catLabel: 'Вода', badge: '', name: 'Лотос 5л', desc: 'Питьевая вода 5 л', price: 55, img: 'images/lotos-5.webp' },
       { id: 'tara-19', category: 'tara', catLabel: 'Тара', badge: '', name: 'Пустая тара 19л', desc: 'Бутыль 19 литров для питьевой воды', price: 350, img: 'images/tara-19.webp' },
       { id: 'probka-el', category: 'pumps', catLabel: 'Помпы и пробки', badge: '', name: 'Пробка электро', desc: 'Электрическая пробка-помпа для бутыли', price: 550, img: 'images/pompa-el-550.webp' },
       { id: 'pompa-el', category: 'pumps', catLabel: 'Помпы и пробки', badge: '', name: 'Помпа электро', desc: 'Электрическая помпа для подачи воды', price: 600, img: 'images/pompa-el-600.webp' },
