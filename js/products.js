@@ -20,25 +20,25 @@ const PRODUCTS = [
 
   // ВОДА ЛОТОС
   { id: 'lotos-5', category: 'water', name: 'Лотос', desc: '5 л', price: 55, is19l: false, image: 'images/lotos-5.webp' },
-  { id: 'lotos-19', category: 'water', name: 'Лотос', desc: '19 л', price: 100, is19l: true, image: 'images/lotos-19.webp' },
+  { id: 'lotos-19', category: 'water', name: 'Лотос', desc: '19 л', price: 100, is19l: true, featured: 1, badge: 'Хит', image: 'images/lotos-19.webp' },
 
   // ВОДА 19Л
-  { id: 'dombay-19', category: 'water', name: 'Домбай минерал', desc: '19 л', price: 245, is19l: true, featured: true, badge: 'Хит', image: 'images/dombay.webp' },
-  { id: 'chernogolovka-19', category: 'water', name: 'Черноголовка', desc: '19 л', price: 250, is19l: true, featured: true, image: 'images/chernogolovka.webp' },
-  { id: 'arhyz-19', category: 'water', name: 'Архыз', desc: '19 л', price: 295, is19l: true, featured: true, badge: 'Любимая', image: 'images/arhyz.webp' },
-  { id: 'pilgrim-19', category: 'water', name: 'Пилигрим', desc: '19 л', price: 330, is19l: true, featured: true, image: 'images/pilgrim.webp' },
+  { id: 'dombay-19', category: 'water', name: 'Домбай минерал', desc: '19 л', price: 245, is19l: true, featured: 3, image: 'images/dombay.webp' },
+  { id: 'chernogolovka-19', category: 'water', name: 'Черноголовка', desc: '19 л', price: 250, is19l: true, image: 'images/chernogolovka.webp' },
+  { id: 'arhyz-19', category: 'water', name: 'Архыз', desc: '19 л', price: 295, is19l: true, badge: 'Любимая', image: 'images/arhyz.webp' },
+  { id: 'pilgrim-19', category: 'water', name: 'Пилигрим', desc: '19 л', price: 330, is19l: true, image: 'images/pilgrim.webp' },
   { id: 'yarastu-19', category: 'water', name: 'Я Расту', desc: '19 л', price: 215, is19l: true, image: 'images/yarastu.webp' },
-  { id: 'elbrusinka-19', category: 'water', name: 'Эльбрусинка', desc: '19 л', price: 270, is19l: true, featured: true, image: 'images/elbrusinka.webp' },
+  { id: 'elbrusinka-19', category: 'water', name: 'Эльбрусинка', desc: '19 л', price: 270, is19l: true, image: 'images/elbrusinka.webp' },
   { id: 'prirod-10', category: 'water', name: 'Природный источник', desc: '10 л', price: 130, is19l: false, image: 'images/prirod-10.webp' },
-  { id: 'kristalnaya-19', category: 'water', name: 'Кристальная', desc: '19 л', price: 170, is19l: true, image: 'images/kristalnaya.webp' },
+  { id: 'kristalnaya-19', category: 'water', name: 'Кристальная', desc: '19 л', price: 170, is19l: true, featured: 2, image: 'images/kristalnaya.webp' },
   { id: 'erivan-19', category: 'water', name: 'Эривань', desc: '19 л', price: 180, is19l: true, image: 'images/erivan.webp' },
-  { id: 'gornaya-vershina-19', category: 'water', name: 'Горная вершина', desc: '19 л', price: 250, is19l: true, featured: true, image: 'images/gornaya-vershina.webp' },
+  { id: 'gornaya-vershina-19', category: 'water', name: 'Горная вершина', desc: '19 л', price: 250, is19l: true, image: 'images/gornaya-vershina.webp' },
   { id: 'prezidium-19', category: 'water', name: 'Президиум', desc: '19 л', price: 180, is19l: true, image: 'images/prezidium.webp' },
   { id: 'gorny-klyuch-19', category: 'water', name: 'Горный ключ', desc: '19 л', price: 170, is19l: true, image: 'images/gorny-klyuch.webp' },
   { id: 'zhemchuzhina-kavkaza-19', category: 'water', name: 'Жемчужина Кавказа', desc: '19 л', price: 220, is19l: true, image: 'images/zhemchuzhina-kavkaza.webp' },
 
   // ОБОРУДОВАНИЕ
-  { id: 'tara-19', category: 'accessories', name: 'Пустая тара', desc: '19 л', price: 350, is19l: false, image: 'images/tara-19.webp' },
+  { id: 'tara-19', category: 'accessories', name: 'Пустая тара', desc: '19 л', price: 400, is19l: false, image: 'images/tara-19.webp' },
   { id: 'pompa-el-550', category: 'accessories', name: 'Помпа электро', desc: 'базовая, для бутыли 19 л', price: 550, is19l: false, image: 'images/pompa-el-550.webp' },
   { id: 'pompa-el-600', category: 'accessories', name: 'Помпа электро', desc: 'с аккумулятором и USB-зарядкой, 19 л', price: 600, is19l: false, image: 'images/pompa-el-600.webp' },
   { id: 'pompa-mech', category: 'accessories', name: 'Помпа механическая ПАРМА', desc: 'для бутыли 19 л', price: 350, is19l: false, image: 'images/pompa-mech-parma.webp' },
