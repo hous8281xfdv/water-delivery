@@ -2,10 +2,10 @@ const PRODUCTS = [
   {
     id: 'lotos-19',
     category: 'water',
-    catLabel: 'Наш продукт',
-    badge: '№1 Лотос',
+    catLabel: 'Вода',
+    badge: '',
     name: 'Лотос 19л',
-    desc: 'Наша фирменная питьевая вода 19 л',
+    desc: 'Питьевая вода 19 л',
     price: 100,
     unit: '₽',
     img: 'images/lotos-19.webp'
@@ -27,7 +27,7 @@ const PRODUCTS = [
     catLabel: 'Вода',
     badge: '',
     name: 'Лотос 5л',
-    desc: 'Фирменная вода «Лотос» в бутыли 5 л',
+    desc: 'Питьевая вода 5 л',
     price: 55,
     unit: '₽',
     img: 'images/lotos-5.webp'
@@ -401,7 +401,7 @@ function renderCart() {
           </svg>
         </div>
         <h2>Корзина пока пуста</h2>
-        <p>Добавьте воду «Лотос» или другие позиции из каталога.</p>
+        <p>Добавьте воду или другие позиции из каталога.</p>
         <button type="button" class="btn btn--primary" id="emptyGoCatalog">Перейти в каталог</button>
       </div>
     `;
