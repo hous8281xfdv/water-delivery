@@ -6,7 +6,8 @@
   'use strict';
 
   const KEY = 'dw_cart_v1';
-  const WHATSAPP_NUMBER = '79180655560';
+  // TODO: вставьте ссылку на ваш MAX (профиль или канал), например https://max.ru/u/xxxxxxxx
+  const MAX_URL = 'https://max.ru/';
   const FREE_DELIVERY_19L = 5;
 
   function read() {
@@ -29,7 +30,7 @@
   }
 
   const Cart = {
-    WHATSAPP_NUMBER,
+    MAX_URL,
 
     items() {
       const raw = read();
