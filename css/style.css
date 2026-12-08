@@ -255,6 +255,7 @@ summary:focus-visible{
 .brand__text b{
   font-size:28px;
   letter-spacing:-.6px;
+  white-space:nowrap;
 }
 
 .brand__text small{
