@@ -39,7 +39,7 @@
       <div class="cart-empty">
         <div class="cart-empty__icon">${ICONS.cart}</div>
         <h2>Корзина пуста</h2>
-        <p>Добавьте воду и оборудование из каталога — оформим доставку в день заказа.</p>
+        <p>Добавьте воду и оборудование из каталога — оформим доставку.</p>
         <a class="btn btn--primary btn--lg" href="catalog.html">Перейти в каталог</a>
       </div>`;
   }
