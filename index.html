@@ -132,6 +132,7 @@
     .dot{ width:8px; height:8px; border-radius:50%; background:var(--c-success); }
     .hero__title{ margin-top:20px; font-size:clamp(40px, 7vw, 68px); line-height:1.08; color:var(--c-primary-dark); }
     .hero__title-accent{ color:var(--c-primary); }
+    .hero__title-sub{ display:block; margin-top:10px; font-size:.42em; line-height:1.2; font-weight:800; color:var(--c-primary); letter-spacing:-.3px; }
     .hero__lead{ margin-top:16px; font-size:17px; color:var(--c-text-muted); max-width:500px; }
     .hero__cta{ margin-top:26px; display:flex; flex-wrap:wrap; gap:12px; }
 
@@ -615,8 +616,8 @@ html{ scroll-padding-top:calc(var(--header-h) + 8px); scroll-behavior:smooth; }
       <div class="container hero__in">
         <div class="hero__content">
           <span class="pill"><span class="dot"></span>График доставки: 08:00–20:00</span>
-          <h1 class="hero__title">Доставка воды</h1>
-          <p class="hero__lead">Питьевая вода разных марок, пустая тара, помпы и ручки для бутылей. Привозим каждый день с 08:00 до 20:00.</p>
+          <h1 class="hero__title">Доставка воды<span class="hero__title-sub">по Анапскому и Темрюкскому району</span></h1>
+          <p class="hero__lead">Питьевая и минеральная вода, пустая тара, помпы и ручки для бутылей. Привозим каждый день с 08:00 до 20:00.</p>
           <div class="hero__cta">
             <a href="#catalog" class="btn btn--primary btn--lg">Перейти в каталог</a>
             <a href="#business" class="btn btn--ghost btn--lg">Для компаний</a>
