@@ -13,7 +13,7 @@
   ];
 
   const TEL = '+79180655560';
-  const WA  = 'https://wa.me/79180655560';
+  const MAX = (window.Cart && Cart.MAX_URL) || 'https://max.ru/';
 
   function headerHTML() {
     const active = document.body.dataset.page || '';
@@ -26,7 +26,7 @@
         <div class="container header__in">
           <a class="brand" href="index.html">
             <span class="brand__icon">${ICONS.logo}</span>
-            <span class="brand__text"><b>Доставка воды</b><small>Анапа · Темрюк</small></span>
+            <span class="brand__text"><b>Доставка воды</b></span>
           </a>
           <nav class="nav" id="nav" aria-label="Основная навигация">${nav}</nav>
           <div class="header__actions">
@@ -64,11 +64,11 @@
             <a href="tel:${TEL}">8-918-06-555-60</a>
             <span>ст. Старотитаровская,<br>пер. Юность, 13</span>
             <span>Ежедневно 08:00–20:00</span>
-            <a href="${WA}" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="${MAX}" target="_blank" rel="noopener">MAX</a>
           </div>
           <div class="footer__col">
             <div class="footer__title">Реквизиты</div>
-            <span class="muted">ИП / ООО «___»<br>ИНН ___<br>ОГРН ___</span>
+            <span class="muted">ИП Стрижак Владимир Валентинович<br>ИНН 235206732330<br>ОГРНИП 31923750027047</span>
           </div>
         </div>
         <div class="container footer__bottom">
@@ -143,9 +143,10 @@
     const grid = document.querySelector('[data-featured]');
     if (!grid) return;
     
-    // Выводим хиты (у которых featured: true), ограничиваем 6 штуками для красоты
+    // Популярные позиции: у товара задан порядковый номер featured (1, 2, 3...)
     const featuredProducts = window.PRODUCTS
       .filter(p => p.featured)
+      .sort((a, b) => a.featured - b.featured)
       .slice(0, 6);
 
     grid.innerHTML = featuredProducts
