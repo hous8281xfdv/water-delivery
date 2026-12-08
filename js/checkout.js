@@ -1,5 +1,5 @@
 /* ============================================================
-   Оформление заказа без бэкенда: формируем текст и открываем WhatsApp.
+   Оформление заказа без бэкенда: формируем текст заказа и открываем MAX.
    ============================================================ */
 
 (function () {
@@ -104,8 +104,7 @@
           <legend class="fieldset__title">Оплата</legend>
           <div class="chips">
             <label class="chip"><input type="radio" name="payment" value="Наличными" checked><span>Наличными</span></label>
-            <label class="chip"><input type="radio" name="payment" value="Переводом на карту"><span>Перевод на карту</span></label>
-            <label class="chip"><input type="radio" name="payment" value="Картой курьеру"><span>Картой курьеру</span></label>
+            <label class="chip"><input type="radio" name="payment" value="Переводом"><span>Переводом</span></label>
           </div>
         </fieldset>
 
@@ -117,7 +116,7 @@
         </fieldset>
 
         <div class="checkout-actions">
-          <button class="btn btn--primary btn--lg btn--block" type="submit">Отправить заказ в WhatsApp</button>
+          <button class="btn btn--primary btn--lg btn--block" type="submit">Отправить заказ в MAX</button>
           <p class="checkout-actions__hint">Нажимая кнопку, вы подтверждаете заказ. Менеджер свяжется с вами для подтверждения.</p>
         </div>
       </div>
@@ -265,26 +264,46 @@
     }
 
     const text = buildMessage();
-    const url = `https://wa.me/${Cart.WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
-    window.open(url, '_blank', 'noopener');
+    // MAX не умеет подставлять текст из ссылки, поэтому копируем заказ в буфер обмена
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text);
+    } catch (err) {}
+
+    window.open(Cart.MAX_URL, '_blank', 'noopener');
 
     Cart.clear();
-    showSuccess(url);
+    showSuccess(Cart.MAX_URL, text);
   });
 
-  function showSuccess(url) {
+  function escapeHTML(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function showSuccess(url, text) {
     root.innerHTML = `
       <div class="checkout-success">
         <div class="checkout-success__icon">${ICONS.check}</div>
         <h2>Заказ сформирован</h2>
-        <p>Мы открыли WhatsApp с вашим заказом — отправьте сообщение менеджеру. Если WhatsApp не открылся, нажмите кнопку ниже или позвоните нам.</p>
+        <p>Текст заказа скопирован. Откройте MAX и отправьте сообщение менеджеру (вставьте текст). Если не скопировалось — нажмите «Скопировать заказ» или позвоните нам.</p>
+        <textarea class="field__input" id="order-text" rows="10" readonly style="max-width:520px;width:100%;margin:0 auto 16px;display:block;">${escapeHTML(text)}</textarea>
         <div class="checkout-success__actions">
-          <a class="btn btn--primary btn--lg" href="${url}" target="_blank" rel="noopener">Открыть WhatsApp</a>
+          <button class="btn btn--primary btn--lg" type="button" id="copy-order">Скопировать заказ</button>
+          <a class="btn btn--ghost btn--lg" href="${url}" target="_blank" rel="noopener">Открыть MAX</a>
           <a class="btn btn--ghost btn--lg" href="tel:+79180655560">${ICONS.phone}Позвонить</a>
         </div>
         <a class="checkout-success__back" href="catalog.html">Вернуться в каталог</a>
       </div>`;
+
+    const btn = document.getElementById('copy-order');
+    const area = document.getElementById('order-text');
+    btn.addEventListener('click', () => {
+      area.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) {}
+      if (!ok && navigator.clipboard) navigator.clipboard.writeText(text);
+      btn.textContent = 'Скопировано';
+    });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 })();
