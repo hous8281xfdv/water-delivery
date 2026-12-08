@@ -18,7 +18,7 @@ const PRODUCTS = [
   { id: 'goryachiy-2008-gas', category: 'water', name: 'Горячий ключ 2008', desc: '1,5 л · газированная', price: 35, is19l: false, image: 'images/goryachiy-klyuch.webp' },
   { id: 'goryachiy-2008-negas', category: 'water', name: 'Горячий ключ 2008', desc: '1,5 л · негазированная', price: 35, is19l: false, image: 'images/goryachiy-klyuch.webp' },
 
-  // ВОДА ЛОТОС
+  // ВОДА 5Л и 19Л (Лотос)
   { id: 'lotos-5', category: 'water', name: 'Лотос', desc: '5 л', price: 55, is19l: false, image: 'images/lotos-5.webp' },
   { id: 'lotos-19', category: 'water', name: 'Лотос', desc: '19 л', price: 100, is19l: true, image: 'images/lotos-19.webp' },
 
